@@ -1,0 +1,10 @@
+[
+  {"question": "Do you deliver to London?", "scope": "near"},
+  {"question": "Can I change the spice level after the restaurant starts cooking?", "scope": "near"},
+  {"question": "Can I schedule an order for next month?", "scope": "near"},
+  {"question": "What is the capital of France?", "scope": "far"},
+  {"question": "How do I repair a bicycle chain?", "scope": "far"},
+  {"question": "Explain the water cycle.", "scope": "far"},
+  {"question": "Who won the 1998 World Cup?", "scope": "far"},
+  {"question": "What is 17 multiplied by 23?", "scope": "far"}
+]

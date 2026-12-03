@@ -1,0 +1,1 @@
+# Data files`n`nRun `python data/generate_data.py` from the repository root to create the source CSV and JSON files. Keep the generator unchanged. Part A scripts write cleaned orders and fixed train/test splits here.

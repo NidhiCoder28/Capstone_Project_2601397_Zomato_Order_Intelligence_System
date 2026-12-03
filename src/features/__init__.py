@@ -1,0 +1,1 @@
+"""Shared model feature construction."""

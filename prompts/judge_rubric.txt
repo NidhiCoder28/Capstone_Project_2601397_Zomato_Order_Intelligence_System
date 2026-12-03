@@ -1,0 +1,1 @@
+TODO: Define 1–5 scoring for accuracy, groundedness, relevance, tone, and safety; require JSON with reasons.
