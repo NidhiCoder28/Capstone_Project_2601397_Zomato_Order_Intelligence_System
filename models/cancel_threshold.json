@@ -1,0 +1,21 @@
+{
+  "threshold": 0.12,
+  "selected_model": "Logistic regression (default)",
+  "selection_method": "minimum expected cost over training out-of-fold probabilities",
+  "training_cv": {
+    "n_splits": 5,
+    "stratified": true,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "training_oof_cost_inr_per_1000": 6043.582775919733,
+  "false_negative_cost_inr": 120,
+  "false_positive_cost_inr": 15,
+  "threshold_grid": {
+    "start": 0.05,
+    "stop": 0.95,
+    "step": 0.01,
+    "count": 91
+  },
+  "exact_tie_rule": "lowest threshold"
+}
