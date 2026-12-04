@@ -152,7 +152,7 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
    ```bash
    uvicorn app.main:app --host 0.0.0.0 --port 8000
    ```
-   The API exposes `/`, `/health`, `/info`, `/predict/eta`, `/predict/cancel-risk`, and `/support/ask`. Use valid Pydantic request bodies; see `app/` for schemas.
+      The current minimal API exposes / and /health so the service can start and report its status. The planned API endpoints are /info, /predict/eta, /predict/cancel-risk, and /support/ask; implement these as the corresponding project parts are completed. See app/ for request schemas.
 10. Build and run the container when Docker is available:
     ```bash
     docker build -t zomato-order-intelligence .
@@ -160,11 +160,3 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
     ```
 
 The Part A–E summaries below the generator are acceptance targets until their scripts are implemented and run. The generator output above is from the successful run recorded in `docs/verification_log.md`. Put commands, actual outputs, parity results, gate outcomes, monitoring samples, and any Docker/model fallback details in `docs/verification_log.md`.
-
-## Project schedule
-
-The brief defines a 20-day sprint from **1 December 2026 to 20 December 2026**: Parts A (days 1–3), B (days 4–11), C (days 12–13), D (days 14–17), E (days 18–19), and a fresh-clone reproduction run on day 20. See [`docs/plan.md`](docs/plan.md) for tasks, checkpoints, and completion criteria.
-
-## Responsible use and integrity
-
-This is an educational synthetic-data exercise. Document assumptions, leakage prevention, model limitations, class imbalance, fairness results, privacy choices, and human oversight. Do not put personal data, secrets, or raw request bodies in prediction logs. AI assistance is permitted by the brief, but submitted work and analysis must be understood and explained by the project author.
