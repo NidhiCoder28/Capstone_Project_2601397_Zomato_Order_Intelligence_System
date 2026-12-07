@@ -1,7 +1,7 @@
 """Reproduce Stage 2 Task 13 tree/pruning analysis and update its report section.
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step13.py
+    python scripts/partB_cancel_risk_tree_pruning_analysis_step13.py
 
 Pruning is selected by stratified cross-validation on data/train.csv only.
 data/test.csv is loaded only for the requested final reporting metrics.

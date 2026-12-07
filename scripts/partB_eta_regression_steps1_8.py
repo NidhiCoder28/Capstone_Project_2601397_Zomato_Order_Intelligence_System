@@ -1,7 +1,7 @@
 """Reproducible Part B Stage 1 ETA regression workflow.
 
 Run from the repository root with the project Python environment:
-    python scripts/partB_eta_regression.py
+    python scripts/partB_eta_regression_steps1_8.py
 The test split is loaded only after all model choices have been made.
 """
 from __future__ import annotations

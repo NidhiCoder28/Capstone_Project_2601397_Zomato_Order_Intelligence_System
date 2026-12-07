@@ -65,7 +65,7 @@ At threshold 0.5, precision **0.571429**, recall **0.025478**, F1 **0.048780**. 
 
 At threshold 0.5, precision **0.138081**, recall **0.605096**, F1 **0.224852**. Class weighting finds 95 of 157 cancellations and misses 62, while producing 593 false positives.
 
-For each model, precision, recall, and F1 were calculated directly from the confusion-matrix cells and asserted equal to scikit-learn's metric functions. The executable check is in `scripts/partB_cancel_risk_step11.py`:
+For each model, precision, recall, and F1 were calculated directly from the confusion-matrix cells and asserted equal to scikit-learn's metric functions. The executable check is in `scripts/partB_cancel_risk_threshold_metrics_step11.py`:
 
 ```python
 tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
@@ -443,4 +443,5 @@ The saved artifact is `models/cancel_pipeline.joblib`, compressed with joblib le
 | 108258 | 0.025047 | 0 |
 | 107843 | 0.075601 | 0 |
 
-To reproduce this artifact and smoke check from the repository root, run `python scripts/partB_cancel_risk_step16.py` with the pinned project environment.
+To reproduce this artifact and smoke check from the repository root, run `python scripts/partB_cancel_risk_saved_pipeline_step16.py` with the pinned project environment.
+

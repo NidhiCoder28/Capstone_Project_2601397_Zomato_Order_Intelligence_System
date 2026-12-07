@@ -1,7 +1,7 @@
 """Generate Stage 2 Task 15 SHAP explanations for the XGBoost candidate.
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step15.py
+    python scripts/partB_cancel_risk_shap_explanations_step15.py
 
 XGBoost is fit on data/train.csv only. Global mean-absolute SHAP importance is
 computed on training rows; the three requested local explanations are for

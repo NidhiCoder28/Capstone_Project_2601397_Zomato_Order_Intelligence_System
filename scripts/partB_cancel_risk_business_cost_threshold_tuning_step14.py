@@ -1,7 +1,7 @@
 """Tune and report the Stage 2 cancellation threshold (Task 14).
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step14.py
+    python scripts/partB_cancel_risk_business_cost_threshold_tuning_step14.py
 
 Threshold selection uses out-of-fold probabilities from data/train.csv only.
 The test split is read only after the threshold is fixed and is used only for

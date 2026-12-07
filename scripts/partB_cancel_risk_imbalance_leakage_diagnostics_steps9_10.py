@@ -1,7 +1,7 @@
 """Reproduce Stage 2 Tasks 9-10 and refresh those report sections.
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_steps9_10.py
+    python scripts/partB_cancel_risk_imbalance_leakage_diagnostics_steps9_10.py
 
 Task 9 computes split imbalance diagnostics. Task 10 fits exactly one plain
 logistic regression with the two deliberate post-order leakage features and

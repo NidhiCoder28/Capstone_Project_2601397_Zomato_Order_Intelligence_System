@@ -171,4 +171,4 @@ The experiment log contains 68 runs and records the SHA-256 of `data/train.csv` 
 
 Saved pipeline: `models/eta_pipeline.joblib`; size **3,436 bytes** (0.00 MiB); SHA-256 **`cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627`**. It was reloaded and used to predict five rows from `data/test.csv`. Never load a model file from an untrusted source.
 
-Runtime: 93.8 seconds.
+Runtime: 60.5 seconds.

@@ -1,7 +1,7 @@
 """Fit and validate the selected Stage 2 cancellation pipeline (Task 16).
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step16.py
+    python scripts/partB_cancel_risk_saved_pipeline_step16.py
 
 The selected Step 12 model is default logistic regression. The saved threshold
 is kept in models/cancel_threshold.json and applies to this pipeline.
@@ -106,7 +106,7 @@ The saved artifact is `models/cancel_pipeline.joblib`, compressed with joblib le
 |---:|---:|---:|
 {chr(10).join(prediction_lines[2:])}
 
-To reproduce this artifact and smoke check from the repository root, run `python scripts/partB_cancel_risk_step16.py` with the pinned project environment.
+To reproduce this artifact and smoke check from the repository root, run `python scripts/partB_cancel_risk_saved_pipeline_step16.py` with the pinned project environment.
 """
     report_path = ROOT / "reports" / "partB_cancel_risk.md"
     old = report_path.read_text(encoding="utf-8")

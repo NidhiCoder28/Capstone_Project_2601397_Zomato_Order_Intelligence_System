@@ -1,7 +1,7 @@
 """Compare Stage 2 cancellation models with identical stratified CV folds.
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step12.py
+    python scripts/partB_cancel_risk_model_comparison_step12.py
 
 Only data/train.csv is loaded. SMOTE runs inside the imbalanced-learn pipeline,
 so each CV fit resamples its training fold only; validation folds are untouched.

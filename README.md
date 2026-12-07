@@ -119,7 +119,7 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
    Expected summary: `Part A data checks passed.`
 3. Train and evaluate ETA, cancellation, and neural challenger models (Part B):
    ```bash
-   python -m scripts.partB_train_models
+   python scripts/partB_eta_regression_runner_steps1_8.py
    ```
    Expected summary: `Part B model artifacts and evaluation reports saved.`
 4. Run segmentation, anomaly detection, and recommendation (Part C):

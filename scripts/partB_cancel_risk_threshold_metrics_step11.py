@@ -1,7 +1,7 @@
 """Run Stage 2 Task 11 logistic-regression checks and update that report section.
 
 Run from any directory with the project environment:
-    python scripts/partB_cancel_risk_step11.py
+    python scripts/partB_cancel_risk_threshold_metrics_step11.py
 
 Fits only the requested default and class-weighted diagnostic models. It does
 not save either fitted model; it writes the resulting Task 11 section into the
@@ -154,7 +154,7 @@ At threshold 0.5, {fmt_metrics(default['metrics'])}. The default classifier flag
 
 At threshold 0.5, {fmt_metrics(weighted['metrics'])}. Class weighting finds {int(weighted['matrix'][1,1])} of {int(weighted['matrix'][1].sum())} cancellations and misses {int(weighted['matrix'][1,0])}, while producing {int(weighted['matrix'][0,1])} false positives.
 
-For each model, precision, recall, and F1 were calculated directly from the confusion-matrix cells and asserted equal to scikit-learn's metric functions. The executable check is in `scripts/partB_cancel_risk_step11.py`:
+For each model, precision, recall, and F1 were calculated directly from the confusion-matrix cells and asserted equal to scikit-learn's metric functions. The executable check is in `scripts/partB_cancel_risk_threshold_metrics_step11.py`:
 
 ```python
 tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
