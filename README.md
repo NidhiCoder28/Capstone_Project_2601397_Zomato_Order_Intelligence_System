@@ -127,6 +127,10 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
    python -m scripts.partC_analytics
    ```
    Expected summary: `Part C reports saved.`
+   Part C Task 1 customer segmentation (manual VS Code execution):
+       Command: & $py scripts\partC_customer_segmentation_step1.py
+   Result: PASS; 1,800 customers; six finite K/WCSS/exact-Dunn rows; elbow K=3; highest Dunn K=3 (0.334182); user-approved K=3. The Joblib core-count warning was non-fatal.
+   Step 2 handoff: use approved K=3, the same four standardized features in the documented order, and reusable functions in scripts\partC_customer_segmentation_step1.py. Personal justification will be supplied by the user.
 5. Build the persisted support retrieval index (Part D):
    ```bash
    python -m scripts.partD_build_index
@@ -160,3 +164,9 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
     ```
 
 The Part A–E summaries below the generator are acceptance targets until their scripts are implemented and run. The generator output above is from the successful run recorded in `docs/verification_log.md`. Put commands, actual outputs, parity results, gate outcomes, monitoring samples, and any Docker/model fallback details in `docs/verification_log.md`.
+
+### Part C Task 2: Segment profiles and PCA
+Manual VS Code execution: PASS (user-confirmed).
+Command: `& $py scripts\partC_segment_profiles_pca_step2.py`
+Approved K=3 reused; 1,800 customers across three nonempty segments. PCA ratios: 0.534105, 0.404573, 0.033699, 0.027622; three components retain at least 95%. See `reports/partC_customer_intelligence.md` for actual profiles, approved names/actions, PC centroid coordinates, and PCA limitation.
+Non-fatal warning reported: `UserWarning: X has feature names, but StandardScaler was fitted without feature names`. Personal K=3 justification remains for the user.
