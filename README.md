@@ -170,3 +170,23 @@ Manual VS Code execution: PASS (user-confirmed).
 Command: `& $py scripts\partC_segment_profiles_pca_step2.py`
 Approved K=3 reused; 1,800 customers across three nonempty segments. PCA ratios: 0.534105, 0.404573, 0.033699, 0.027622; three components retain at least 95%. See `reports/partC_customer_intelligence.md` for actual profiles, approved names/actions, PC centroid coordinates, and PCA limitation.
 Non-fatal warning reported: `UserWarning: X has feature names, but StandardScaler was fitted without feature names`. Personal K=3 justification remains for the user.
+### Part C Step 3: Order anomaly detection
+Manual VS Code execution: PASS (user-confirmed; numerical results verified and accepted).
+Command: & $py scripts\partC_anomaly_detection_step3.py
+The combined cleaned pre-imputation train/test data contained 11,960 unique orders. Required numeric features were median-imputed using the combined data. Z-score flagged 120 (TP=120; precision/recall/F1=1.000000); IQR flagged 156 (TP=120; precision=0.769231, recall=1.000000, F1=0.869565); Isolation Forest flagged 120 (TP=119; precision/recall/F1=0.991667). Truth labels were used only for evaluation. See reports/partC_customer_intelligence.md for the complete confusion counts and method settings. Deployment recommendation is deferred until Step 4.
+### Part C Step 4: Anomaly sensitivity and deployment recommendation
+Manual VS Code execution: PASS (user-confirmed; numerical results verified).
+| Contamination | Flagged | TP | FP | FN | TN | Precision | Recall | F1 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|| 0.005 | 60 | 60 | 0 | 60 | 11840 | 1.000000 | 0.500000 | 0.666667 |
+| 0.01 | 120 | 119 | 1 | 1 | 11839 | 0.991667 | 0.991667 | 0.991667 |
+| 0.02 | 240 | 120 | 120 | 0 | 11720 | 0.500000 | 1.000000 | 0.666667 |
+Step 3 Z-score remains unchanged at F1=1.000000. Part A order_value_inr skewness was 11.179683. The accepted recommendation below treats Isolation Forest at 0.01 as a reasoned preference requiring validation on representative live data, not as proven superiority.
+Z-score achieved 100% precision, recall and F1; Isolation Forest at 0.01 achieved 99.17% for all three. I prefer Isolation Forest’s five-feature view (item quantity, order value, distance, preparation time and rider load) for flagging unusual basket or delivery conditions even at ordinary order values; Z-score uses order value alone. Part A reports strong positive order-value skew (11.179683). Extreme values risk masking anomalies: mean/SD rise from normal-only 758.641/432.479 to 1,019.228/2,721.371. Z-score is perfect here because normal max is 2,738 and anomaly minimum is 14,264, with no overlap. At 0.005 IF misses 60; at 0.02 it yields 120 false positives. At 0.01 it has one false positive and one miss. My production preference is reasoned, not proven; validate on representative live data.
+
+### Part C Step 5: Item-based collaborative filtering
+Manual VS Code execution: user-confirmed successful; numerical results verified.
+Full matrix: 2,996 users × 80 restaurants; 19,694 ratings; sparsity 91.7832%.
+Same 20% held-out ratings, seed 42: global-mean RMSE 1.175105; item-based RMSE 1.005450; relative reduction 14.44%. Fallbacks: user mean 573, global mean 10.
+Top five restaurant IDs: user 1: 71, 58, 56, 46, 6; user 2: 42, 68, 10, 8, 59; user 3: 1, 11, 12, 13, 14 (each predicted 4.000000). Full predicted ratings are in reports/partC_customer_intelligence.md.
+Approved sparsity-based interpretation:The matrix is 91.7832% sparse (8.2168% observed). On the same held-out ratings, item-based collaborative filtering RMSE was 1.005450 versus 1.175105 for the global-mean baseline, a 14.44% reduction. This supports the item-based predictor on this split despite sparse observations; it is evidence from a synthetic rating panel, not proof of live performance.
+
