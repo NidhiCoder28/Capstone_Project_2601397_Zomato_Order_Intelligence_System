@@ -78,3 +78,33 @@ Matrix: 2,996 × 80; 19,694 observed ratings; sparsity=91.7832%. Seed-42 20% rat
 
 Approved sparsity-based interpretation:The matrix is 91.7832% sparse (8.2168% observed). On the same held-out ratings, item-based collaborative filtering RMSE was 1.005450 versus 1.175105 for the global-mean baseline, a 14.44% reduction. This supports the item-based predictor on this split despite sparse observations; it is evidence from a synthetic rating panel, not proof of live performance.
 
+
+## Part D Step 1: Prompt-engineered ticket triage
+
+Status: PASS (manual execution confirmed; Step 1 acceptance checks verified).
+Backend: Qwen/Qwen2.5-0.5B-Instruct, cached local files, CPU, float32, one model/tokenizer load, deterministic greedy decoding. Smoke test passed before evaluation. Both prompts used the same 100 tickets sampled with random_state=42; six examples had zero exact-text overlap. Zero-shot accuracy=0.5800 (58/100), invalid=0/100. Few-shot accuracy=0.7100 (71/100), invalid=0/100; improvement +13 percentage points. Confusion matrices each sum to 100; metric calculations verified. Warning-only API cleanup followed the run; one-ticket smoke test pending. Details: reports/partD_support_assistant.md.
+Command: & $py scripts\partD_ticket_triage_step1.py
+
+## Part D Step 2: Retrieval Index
+Status: PASS (user-run; actual output reviewed; no rerun performed).
+Command: & $py scripts\partD_build_index.py
+Backend: sentence-transformers/all-MiniLM-L6-v2, CPU, cached local model. Corpus=18; maximum raw/indexed lengths=130/142; chunk counts=18/18; chunk_size=300; overlap=0.
+Document embeddings=(18, 384); query embedding=(384,); maximum unit-norm deviation=1.192e-07. ChromaDB cosine collection reopened with count=18.
+Refund metadata filter=RF. Results: ZPOL-RF-02 similarity 0.74437565; ZPOL-RF-03 0.53361040; ZPOL-RF-01 0.51749235. NumPy dot-product verification passed; report contains full indexed text and distances.
+Elapsed time=9.23 seconds. Validation=PASS.
+Non-fatal warning originated from sentence-transformers==5.7.0 deprecated-argument handler: tokenizer_kwargs is renamed to processor_kwargs. Installed library was not modified or upgraded. See reports/partD_support_assistant.md.
+
+## Part D Step 3: Retrieval Strategies and Measurement
+Status: PASS for the user-run evaluation and recorded metrics; user confirmed the successful run used the project .venv.
+Reported command: & $py scripts\partD_retrieval_evaluation_step3.py. The initial failed path attempt invoked the Codex runtime; the successful evaluation used the project .venv, as the user confirmed. For future reproducible runs use & .\.venv\Scripts\python.exe scripts\partD_retrieval_evaluation_step3.py.
+Corpus=18; golden questions=16; CPU backends: sentence-transformers/all-MiniLM-L6-v2 and cached cross-encoder/ms-marco-MiniLM-L-6-v2. Runtime=10.64 seconds; validation PASS.
+| Strategy | Hit@3 | MRR@10 | Misses |
+|---|---:|---:|---:|
+| Dense | 13/16 (0.812500) | 0.810417 | 0 |
+| BM25 | 12/16 (0.750000) | 0.622396 | 3 |
+| Hybrid RRF | 14/16 (0.875000) | 0.743924 | 0 |
+| Cross-encoder reranking | 14/16 (0.875000) | 0.861979 | 0 |
+Q5 and Q10 analyses are recorded in the Step 3 report. Token evidence is descriptive and not presented as causal.
+Dense-score artifact: models/partD_dense_similarity_scores_step3.json (16 ordered questions, top-10 dense cosine scores each).
+Proposed best retriever: cross-encoder reranking, pending user approval and personal interpretation.
+Non-fatal tokenizer_kwargs deprecation came from the installed Sentence Transformers package; no library upgrade or modification.

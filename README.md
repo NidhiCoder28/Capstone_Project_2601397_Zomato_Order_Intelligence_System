@@ -190,3 +190,29 @@ Same 20% held-out ratings, seed 42: global-mean RMSE 1.175105; item-based RMSE 1
 Top five restaurant IDs: user 1: 71, 58, 56, 46, 6; user 2: 42, 68, 10, 8, 59; user 3: 1, 11, 12, 13, 14 (each predicted 4.000000). Full predicted ratings are in reports/partC_customer_intelligence.md.
 Approved sparsity-based interpretation:The matrix is 91.7832% sparse (8.2168% observed). On the same held-out ratings, item-based collaborative filtering RMSE was 1.005450 versus 1.175105 for the global-mean baseline, a 14.44% reduction. This supports the item-based predictor on this split despite sparse observations; it is evidence from a synthetic rating panel, not proof of live performance.
 
+
+### Part D Step 1: Prompt-engineered ticket triage
+Manual execution: PASS (user-confirmed). Qwen/Qwen2.5-0.5B-Instruct ran from cached local files on CPU with float32 and greedy decoding. Smoke test passed; zero-shot accuracy was 0.5800 (58/100), few-shot accuracy 0.7100 (71/100), and invalid outputs were 0/100 for both. Six few-shot examples had zero text overlap with the seed-42 evaluation sample; validation passed. See reports/partD_support_assistant.md for per-class metrics and confusion matrices.
+Interpretation: Few-shot examples raised overall accuracy by 13 percentage points without producing invalid outputs. They improved results for account, delivery_delay, payment_failure and wrong_item, while food_quality and refund recall declined, so the overall gain came with class-level tradeoffs.
+Post-run compatibility cleanup: deprecated torch_dtype replaced with dtype; greedy generation now uses neutral sampling settings. One-ticket smoke test of these compatibility edits is pending.
+Command: & $py scripts\partD_ticket_triage_step1.py
+
+### Part D Step 2: Retrieval Index
+Manual execution: PASS (user-run); elapsed time 9.23 seconds. Runner: scripts/partD_build_index.py.
+Backend: sentence-transformers/all-MiniLM-L6-v2 on CPU from cached local files. Corpus: 18 policies; maximum raw/indexed lengths 130/142; raw/indexed chunk counts 18/18 with chunk_size=300 and chunk_overlap=0.
+Embeddings: documents (18, 384), query (384,); maximum unit-norm deviation 1.192e-07. ChromaDB cosine index reopened with 18 records.
+Refund filter category RF returned ZPOL-RF-02 (similarity 0.74437565), ZPOL-RF-03 (0.53361040), and ZPOL-RF-01 (0.51749235). Full query output and distances are in reports/partD_support_assistant.md.
+Non-fatal warning: sentence-transformers==5.7.0 reported tokenizer_kwargs renamed to processor_kwargs; the installed library was not modified or upgraded.
+Command: & $py scripts\partD_build_index.py
+
+### Part D Step 3: Retrieval Strategies and Measurement
+Manual execution: PASS; reported runtime 10.64 seconds. Corpus=18; golden questions=16.
+| Strategy | Hit@3 | MRR@10 | Misses |
+|---|---:|---:|---:|
+| Dense | 13/16 (0.812500) | 0.810417 | 0 |
+| BM25 | 12/16 (0.750000) | 0.622396 | 3 |
+| Hybrid RRF | 14/16 (0.875000) | 0.743924 | 0 |
+| Cross-encoder reranking | 14/16 (0.875000) | 0.861979 | 0 |
+Q5 and Q10 failure analyses and full ranks are in reports/partD_support_assistant.md. Proposed Step 4 retriever: cross-encoder, pending user approval and personal interpretation.
+Dense top-10 cosine scores for all 16 questions: models/partD_dense_similarity_scores_step3.json.
+The report records a non-fatal Sentence Transformers tokenizer_kwargs deprecation warning. The command entered was & $py scripts\partD_retrieval_evaluation_step3.py; the successful run used the project .venv, as the user confirmed; the earlier Codex runtime invocation was the failed path attempt. Use the explicit project interpreter for future runs: & .\.venv\Scripts\python.exe scripts\partD_retrieval_evaluation_step3.py.

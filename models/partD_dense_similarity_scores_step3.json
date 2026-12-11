@@ -1,0 +1,902 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metric": "cosine_similarity",
+  "questions": [
+    {
+      "question_no": 1,
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.30910325050354004
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.2900351881980896
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.26922404766082764
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.25197213888168335
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.2410556674003601
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.23966091871261597
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.23018896579742432
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.22446179389953613
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.22119492292404175
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-SF-01",
+          "similarity": 0.20471632480621338
+        }
+      ]
+    },
+    {
+      "question_no": 2,
+      "question": "How long until my cancelled order's money comes back?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.672473669052124
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.5267111659049988
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.5255764722824097
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.5135926008224487
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.4748402237892151
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.4222602844238281
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.3891333341598511
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.3732348680496216
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.34153008460998535
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.3325496315956116
+        }
+      ]
+    },
+    {
+      "question_no": 3,
+      "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.46827995777130127
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.46208953857421875
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.45372557640075684
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.4155588150024414
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.3186711072921753
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.2500583529472351
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.24701201915740967
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.2098103165626526
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.18092912435531616
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.1728493571281433
+        }
+      ]
+    },
+    {
+      "question_no": 4,
+      "question": "My food came 40 minutes later than promised, do I get anything?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.4530649185180664
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.3940579891204834
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.3093310594558716
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.3054550290107727
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.29683995246887207
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.29411643743515015
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.26898467540740967
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.2609081268310547
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.2384122610092163
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.2173616886138916
+        }
+      ]
+    },
+    {
+      "question_no": 5,
+      "question": "The delivery partner is not picking up calls",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-SF-01",
+          "similarity": 0.3509470224380493
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.34857672452926636
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.32609719038009644
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.3155486583709717
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.30751246213912964
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.27252262830734253
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-AC-02",
+          "similarity": 0.2539522051811218
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.2444581389427185
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.23227250576019287
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.23081552982330322
+        }
+      ]
+    },
+    {
+      "question_no": 6,
+      "question": "UPI debited my bank but there is no order in the app",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.5121792554855347
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.43665629625320435
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.33259254693984985
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.3255237936973572
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.29363179206848145
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.2910275459289551
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.26831454038619995
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.24978798627853394
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.23751968145370483
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.23663711547851562
+        }
+      ]
+    },
+    {
+      "question_no": 7,
+      "question": "Can I pay cash for a 4,500 rupee party order?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.47407066822052
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.3009912967681885
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.2947291135787964
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.27163565158843994
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.25009459257125854
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-GC-04",
+          "similarity": 0.24606043100357056
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.21998649835586548
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.21887099742889404
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.18924319744110107
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.18355917930603027
+        }
+      ]
+    },
+    {
+      "question_no": 8,
+      "question": "I want all my personal data erased",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.30837035179138184
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.16475868225097656
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-AC-02",
+          "similarity": 0.1327369213104248
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.0915611982345581
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.0852973461151123
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.08027750253677368
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.053290724754333496
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-SF-01",
+          "similarity": 0.035457730293273926
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-GC-04",
+          "similarity": 0.026102006435394287
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.014672994613647461
+        }
+      ]
+    },
+    {
+      "question_no": 9,
+      "question": "How can I change the mobile number linked to my profile?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-AC-02",
+          "similarity": 0.5815661549568176
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.1783657670021057
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.16536486148834229
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.14948326349258423
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-SF-01",
+          "similarity": 0.10877549648284912
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.09116256237030029
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.09041112661361694
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.08848071098327637
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.08032631874084473
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.07753372192382812
+        }
+      ]
+    },
+    {
+      "question_no": 10,
+      "question": "The dal was spoiled, until when can I complain?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.3336019515991211
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.20132678747177124
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.19256019592285156
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.17686253786087036
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.17496228218078613
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.15508675575256348
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.13899844884872437
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.10572642087936401
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.09973829984664917
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-GC-04",
+          "similarity": 0.0889517068862915
+        }
+      ]
+    },
+    {
+      "question_no": 11,
+      "question": "I am allergic to peanuts, can the kitchen be told?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.47440052032470703
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.27357274293899536
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.1415708065032959
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.09779882431030273
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.09146362543106079
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.06548470258712769
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.05993175506591797
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.042605459690093994
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.040483832359313965
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.013159513473510742
+        }
+      ]
+    },
+    {
+      "question_no": 12,
+      "question": "I have two coupon codes, can both be applied to one order?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.6410340070724487
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-GC-04",
+          "similarity": 0.2503511905670166
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.24337363243103027
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.23314040899276733
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.21727848052978516
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.21220964193344116
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.20897281169891357
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.20864152908325195
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.20554786920547485
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.1963617205619812
+        }
+      ]
+    },
+    {
+      "question_no": 13,
+      "question": "What does ZPOL-GC-04 say?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.4371095299720764
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.41842591762542725
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.40325093269348145
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.40322983264923096
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-AC-02",
+          "similarity": 0.40180861949920654
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.39801108837127686
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.3789273500442505
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.3653140068054199
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.3547133803367615
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-GC-04",
+          "similarity": 0.3403692841529846
+        }
+      ]
+    },
+    {
+      "question_no": 14,
+      "question": "Which form is used for ZF-330 disputes?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.49781107902526855
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-AC-01",
+          "similarity": 0.38632333278656006
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RF-03",
+          "similarity": 0.3180135488510132
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.2949536442756653
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.2937626838684082
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.28542017936706543
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.26623284816741943
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.2437419295310974
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-PR-01",
+          "similarity": 0.24343079328536987
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-AC-02",
+          "similarity": 0.2426338791847229
+        }
+      ]
+    },
+    {
+      "question_no": 15,
+      "question": "On which weekday do partners receive payouts?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.6652140021324158
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-RP-07",
+          "similarity": 0.2844153642654419
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-PY-01",
+          "similarity": 0.26258933544158936
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.24965161085128784
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.21732819080352783
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.20775961875915527
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.1986275315284729
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-RF-01",
+          "similarity": 0.19632869958877563
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.18463051319122314
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.1586419939994812
+        }
+      ]
+    },
+    {
+      "question_no": 16,
+      "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+      "top10": [
+        {
+          "rank": 1,
+          "doc_id": "ZPOL-PR-02",
+          "similarity": 0.6832368969917297
+        },
+        {
+          "rank": 2,
+          "doc_id": "ZPOL-PY-02",
+          "similarity": 0.38525712490081787
+        },
+        {
+          "rank": 3,
+          "doc_id": "ZPOL-RP-09",
+          "similarity": 0.3305395841598511
+        },
+        {
+          "rank": 4,
+          "doc_id": "ZPOL-QL-01",
+          "similarity": 0.3088679313659668
+        },
+        {
+          "rank": 5,
+          "doc_id": "ZPOL-DL-01",
+          "similarity": 0.30641257762908936
+        },
+        {
+          "rank": 6,
+          "doc_id": "ZPOL-SF-02",
+          "similarity": 0.269014835357666
+        },
+        {
+          "rank": 7,
+          "doc_id": "ZPOL-SF-01",
+          "similarity": 0.25310587882995605
+        },
+        {
+          "rank": 8,
+          "doc_id": "ZPOL-RF-02",
+          "similarity": 0.2407822608947754
+        },
+        {
+          "rank": 9,
+          "doc_id": "ZPOL-QL-02",
+          "similarity": 0.23155689239501953
+        },
+        {
+          "rank": 10,
+          "doc_id": "ZPOL-DL-02",
+          "similarity": 0.22625082731246948
+        }
+      ]
+    }
+  ]
+}

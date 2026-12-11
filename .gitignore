@@ -8,3 +8,4 @@ env/
 logs/predictions.jsonl
 vector_store/
 chroma_db/
+vector_store/partd_policy_index/
