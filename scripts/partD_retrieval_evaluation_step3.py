@@ -1,6 +1,7 @@
 """Part D Step 3: evaluate four retrieval strategies on the golden set."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -30,6 +31,14 @@ from app.retrieval import (  # noqa: E402
 GOLDEN_SET_PATH = ROOT / "data" / "golden_set.json"
 REPORT_PATH = ROOT / "reports" / "partD_support_assistant.md"
 DENSE_SCORE_PATH = ROOT / "models" / "partD_dense_similarity_scores_step3.json"
+DENSE_SCORE_RECHECK_PATH = ROOT / "models" / "partD_dense_similarity_scores_step3_recheck.json"
+RANK_ARTIFACT_PATH = ROOT / "models" / "partD_retrieval_rank_table_step3.json"
+HISTORICAL_BASELINE = {
+    "Dense": {"hit_count": 13, "hit_rate": 0.812500, "mrr": 0.810417, "misses": 0},
+    "BM25": {"hit_count": 12, "hit_rate": 0.750000, "mrr": 0.622396, "misses": 3},
+    "Hybrid RRF": {"hit_count": 14, "hit_rate": 0.875000, "mrr": 0.743924, "misses": 0},
+    "Cross-encoder reranking": {"hit_count": 14, "hit_rate": 0.875000, "mrr": 0.861979, "misses": 0},
+}
 STEP3_HEADING = "## Step 3: Retrieval Strategies and Measurement"
 STRATEGIES = ("Dense", "BM25", "Hybrid RRF", "Cross-encoder reranking")
 OVERHEAD_ORDER = {"BM25": 0, "Dense": 1, "Hybrid RRF": 2, "Cross-encoder reranking": 3}
@@ -217,12 +226,13 @@ def render_report(corpus_count, questions, rank_rows, metrics, failures, propose
         )
     lines.extend([
         "",
+        f"Historical baseline comparison (Hit@3, MRR@10, misses): {all(row['matches'] for row in historical_baseline_comparison(metrics).values())}. Actual metrics are always retained.",
         "Failure analysis:",
         "",
         "\n\n".join(failures),
         "",
-        f"Proposed Step 4 retriever: {proposed}; pending user approval. Selection prioritizes Hit Rate@3, then MRR@10, then lower computational overhead.",
-        "Dense top-10 cosine scores for Step 4 reuse: models/partD_dense_similarity_scores_step3.json.",
+        "Previously approved Step 4 retriever: Cross-encoder reranking. This targeted run does not tune or reselect the retriever.",
+        "Recheck dense top-10 scores are saved separately; historical Step 4 dense artifact remains unchanged.",
         f"Execution time: {elapsed:.2f} seconds. No fallback used.",
         "Validation: PASS; all four strategies cover the same 16 questions, rank-table metrics independently match the summary, and expected IDs are used only for evaluation.",
     ])
@@ -245,8 +255,8 @@ def update_report_section(section: str) -> None:
     REPORT_PATH.write_text(updated, encoding="utf-8", newline="")
 
 
-def save_dense_scores(questions, dense_results) -> None:
-    DENSE_SCORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+def save_dense_scores(questions, dense_results, output_path: Path = DENSE_SCORE_PATH) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "model": EMBEDDING_MODEL_ID,
         "metric": "cosine_similarity",
@@ -263,11 +273,69 @@ def save_dense_scores(questions, dense_results) -> None:
             for i, ranking in enumerate(dense_results)
         ],
     }
-    DENSE_SCORE_PATH.write_text(
+    output_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
 
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def historical_baseline_comparison(metrics) -> dict[str, Any]:
+    comparison = {}
+    for name in STRATEGIES:
+        actual = metrics[name]
+        expected = HISTORICAL_BASELINE[name]
+        comparison[name] = {
+            "matches": (
+                actual["hit_count"] == expected["hit_count"]
+                and actual["misses"] == expected["misses"]
+                and math.isclose(actual["hit_rate"], expected["hit_rate"], rel_tol=0.0, abs_tol=1e-6)
+                and math.isclose(actual["mrr"], expected["mrr"], rel_tol=0.0, abs_tol=1e-6)
+            ),
+            "historical": expected,
+            "actual": actual,
+        }
+    return comparison
+
+
+def save_rank_artifact(questions, rank_rows, metrics, elapsed: float) -> Path:
+    comparison = historical_baseline_comparison(metrics)
+    payload = {
+        "schema_version": 1,
+        "step": "Part D Step 3 targeted retrieval reevaluation",
+        "model_ids": {"embedding": EMBEDDING_MODEL_ID, "cross_encoder": CROSS_ENCODER_MODEL_ID},
+        "configuration": {
+            "question_count": 16,
+            "max_candidates": MAX_CANDIDATES,
+            "rrf_k": RRF_K,
+            "bm25_positive_scores_only": True,
+            "cross_encoder_candidate_source": "hybrid RRF top 10",
+            "cross_encoder_batch_size": CROSS_ENCODER_BATCH_SIZE,
+            "dense_score_artifact": str(DENSE_SCORE_RECHECK_PATH.relative_to(ROOT)),
+        },
+        "source_sha256": {
+            "golden_set": sha256_file(GOLDEN_SET_PATH),
+            "help_center": sha256_file(HELP_CENTER_PATH),
+            "retrieval_script": sha256_file(Path(__file__).resolve()),
+            "retrieval_module": sha256_file(ROOT / "app" / "retrieval.py"),
+            "embedding_module": sha256_file(ROOT / "app" / "embeddings.py"),
+        },
+        "dense_score_artifact_sha256": sha256_file(DENSE_SCORE_RECHECK_PATH),
+        "rank_rows": rank_rows,
+        "metrics": metrics,
+        "historical_baseline": HISTORICAL_BASELINE,
+        "historical_baseline_comparison": comparison,
+        "all_historical_metrics_match": all(row["matches"] for row in comparison.values()),
+        "runtime_seconds": float(elapsed),
+    }
+    RANK_ARTIFACT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = RANK_ARTIFACT_PATH.with_suffix(RANK_ARTIFACT_PATH.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(RANK_ARTIFACT_PATH)
+    return RANK_ARTIFACT_PATH
 
 def run() -> None:
     started = time.perf_counter()
@@ -358,8 +426,9 @@ def run() -> None:
         select_failure_cases(rank_rows), questions, rank_rows, all_results, corpus_by_id
     )
     proposed = propose_best_retriever(metrics)
-    save_dense_scores(questions, dense)
+    save_dense_scores(questions, dense, DENSE_SCORE_RECHECK_PATH)
     elapsed = time.perf_counter() - started
+    rank_artifact_path = save_rank_artifact(questions, rank_rows, metrics, elapsed)
     report = render_report(len(corpus), questions, rank_rows, metrics, failures, proposed, elapsed)
 
     print("[7/7] Writing actual metrics, failure analysis, and dense-score reuse artifact...", flush=True)
@@ -387,7 +456,11 @@ def run() -> None:
             f"terms={block.splitlines()[-2]}",
             flush=True,
         )
-    print(f"Proposed retriever (approval pending): {proposed}", flush=True)
+    print("Previously approved retriever: Cross-encoder reranking (unchanged).", flush=True)
+    print(f"Historical baseline comparison: {all(row['matches'] for row in historical_baseline_comparison(metrics).values())}", flush=True)
+    print(f"Rank table artifact: {rank_artifact_path}", flush=True)
+    print(f"Recheck dense score artifact: {DENSE_SCORE_RECHECK_PATH}", flush=True)
+    print(f"Historical dense artifact preserved: {DENSE_SCORE_PATH}", flush=True)
     print(f"Execution time: {time.perf_counter() - started:.2f} seconds", flush=True)
     print("Validation: PASS", flush=True)
     print(f"Dense score artifact: {DENSE_SCORE_PATH}", flush=True)
@@ -402,3 +475,5 @@ if __name__ == "__main__":
         print(f"Execution time before failure: {time.perf_counter() - start_time:.2f} seconds", flush=True)
         print(f"Validation: FAIL ({exc})", flush=True)
         raise
+
+

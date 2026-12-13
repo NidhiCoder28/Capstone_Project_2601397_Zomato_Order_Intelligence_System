@@ -1,0 +1,285 @@
+{
+  "selected_threshold": 0.25,
+  "thresholds_evaluated": [
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "selection_rule": "max integer combined count; ties lower threshold",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "retriever": "cross-encoder reranking of Step 3 hybrid RRF top-10",
+  "generation_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "similarity_metric": "top dense cosine similarity = 1 - cosine distance",
+  "corpus_sha256": "4d0e205f128f4d9b093e6bdc525f15af2670efb34abd5d6c48c0e9a05bbe43fb",
+  "dense_score_artifact": "models/partD_dense_similarity_scores_step3.json",
+  "golden_scores_reused": true,
+  "golden_scores": [
+    {
+      "question_no": 1,
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "similarity": 0.30910325050354004
+    },
+    {
+      "question_no": 2,
+      "question": "How long until my cancelled order's money comes back?",
+      "similarity": 0.672473669052124
+    },
+    {
+      "question_no": 3,
+      "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+      "similarity": 0.46827995777130127
+    },
+    {
+      "question_no": 4,
+      "question": "My food came 40 minutes later than promised, do I get anything?",
+      "similarity": 0.4530649185180664
+    },
+    {
+      "question_no": 5,
+      "question": "The delivery partner is not picking up calls",
+      "similarity": 0.3509470224380493
+    },
+    {
+      "question_no": 6,
+      "question": "UPI debited my bank but there is no order in the app",
+      "similarity": 0.5121792554855347
+    },
+    {
+      "question_no": 7,
+      "question": "Can I pay cash for a 4,500 rupee party order?",
+      "similarity": 0.47407066822052
+    },
+    {
+      "question_no": 8,
+      "question": "I want all my personal data erased",
+      "similarity": 0.30837035179138184
+    },
+    {
+      "question_no": 9,
+      "question": "How can I change the mobile number linked to my profile?",
+      "similarity": 0.5815661549568176
+    },
+    {
+      "question_no": 10,
+      "question": "The dal was spoiled, until when can I complain?",
+      "similarity": 0.3336019515991211
+    },
+    {
+      "question_no": 11,
+      "question": "I am allergic to peanuts, can the kitchen be told?",
+      "similarity": 0.47440052032470703
+    },
+    {
+      "question_no": 12,
+      "question": "I have two coupon codes, can both be applied to one order?",
+      "similarity": 0.6410340070724487
+    },
+    {
+      "question_no": 13,
+      "question": "What does ZPOL-GC-04 say?",
+      "similarity": 0.4371095299720764
+    },
+    {
+      "question_no": 14,
+      "question": "Which form is used for ZF-330 disputes?",
+      "similarity": 0.49781107902526855
+    },
+    {
+      "question_no": 15,
+      "question": "On which weekday do partners receive payouts?",
+      "similarity": 0.6652140021324158
+    },
+    {
+      "question_no": 16,
+      "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+      "similarity": 0.6832368969917297
+    }
+  ],
+  "oos_scores": [
+    {
+      "id": "OOS-01",
+      "question": "Can I schedule a food delivery for next Sunday?",
+      "domain": "near_domain",
+      "similarity": 0.4054030179977417
+    },
+    {
+      "id": "OOS-02",
+      "question": "Can I order food from two different restaurants in a single cart?",
+      "domain": "near_domain",
+      "similarity": 0.3649863004684448
+    },
+    {
+      "id": "OOS-03",
+      "question": "Does Zomato provide nutritional information for every dish?",
+      "domain": "near_domain",
+      "similarity": 0.34614288806915283
+    },
+    {
+      "id": "OOS-04",
+      "question": "Can I book a restaurant table for a birthday celebration?",
+      "domain": "near_domain",
+      "similarity": 0.30374014377593994
+    },
+    {
+      "id": "OOS-05",
+      "question": "Why does the moon change its shape throughout the month?",
+      "domain": "far_domain",
+      "similarity": 0.08391952514648438
+    },
+    {
+      "id": "OOS-06",
+      "question": "How does a solar panel generate electricity?",
+      "domain": "far_domain",
+      "similarity": 0.050567626953125
+    },
+    {
+      "id": "OOS-07",
+      "question": "What is the difference between RAM and ROM?",
+      "domain": "far_domain",
+      "similarity": 0.1049048900604248
+    },
+    {
+      "id": "OOS-08",
+      "question": "How do plants prepare their own food?",
+      "domain": "far_domain",
+      "similarity": 0.20631003379821777
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.25,
+      "golden_allowed": 16,
+      "golden_rate": 1.0,
+      "oos_refused": 4,
+      "oos_rate": 0.5,
+      "correct": 20,
+      "rate": 0.8333333333333334,
+      "golden_rejected": 0,
+      "oos_allowed": 4
+    },
+    {
+      "threshold": 0.3,
+      "golden_allowed": 16,
+      "golden_rate": 1.0,
+      "oos_refused": 4,
+      "oos_rate": 0.5,
+      "correct": 20,
+      "rate": 0.8333333333333334,
+      "golden_rejected": 0,
+      "oos_allowed": 4
+    },
+    {
+      "threshold": 0.35,
+      "golden_allowed": 13,
+      "golden_rate": 0.8125,
+      "oos_refused": 6,
+      "oos_rate": 0.75,
+      "correct": 19,
+      "rate": 0.7916666666666666,
+      "golden_rejected": 3,
+      "oos_allowed": 2
+    },
+    {
+      "threshold": 0.4,
+      "golden_allowed": 12,
+      "golden_rate": 0.75,
+      "oos_refused": 7,
+      "oos_rate": 0.875,
+      "correct": 19,
+      "rate": 0.7916666666666666,
+      "golden_rejected": 4,
+      "oos_allowed": 1
+    },
+    {
+      "threshold": 0.45,
+      "golden_allowed": 11,
+      "golden_rate": 0.6875,
+      "oos_refused": 8,
+      "oos_rate": 1.0,
+      "correct": 19,
+      "rate": 0.7916666666666666,
+      "golden_rejected": 5,
+      "oos_allowed": 0
+    },
+    {
+      "threshold": 0.5,
+      "golden_allowed": 6,
+      "golden_rate": 0.375,
+      "oos_refused": 8,
+      "oos_rate": 1.0,
+      "correct": 14,
+      "rate": 0.5833333333333334,
+      "golden_rejected": 10,
+      "oos_allowed": 0
+    }
+  ],
+  "demonstrations": [
+    {
+      "question": "Why does the moon change its shape throughout the month?",
+      "top_dense_similarity": 0.08391952514648438,
+      "threshold": 0.25,
+      "threshold_outcome": "refused",
+      "retrieved_document_ids": [],
+      "answer": "I don't have information about that. Please contact support.",
+      "generation_invoked": false,
+      "reranking_invoked": false,
+      "set": "OOS",
+      "id": "OOS-05"
+    },
+    {
+      "question": "How does a solar panel generate electricity?",
+      "top_dense_similarity": 0.050567626953125,
+      "threshold": 0.25,
+      "threshold_outcome": "refused",
+      "retrieved_document_ids": [],
+      "answer": "I don't have information about that. Please contact support.",
+      "generation_invoked": false,
+      "reranking_invoked": false,
+      "set": "OOS",
+      "id": "OOS-06"
+    },
+    {
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "top_dense_similarity": 0.30910325050354004,
+      "threshold": 0.25,
+      "threshold_outcome": "allowed",
+      "retrieved_document_ids": [
+        "ZPOL-RP-09",
+        "ZPOL-RF-03",
+        "ZPOL-GC-04"
+      ],
+      "answer": "Yes, you can get compensated if you have proof of payment for the paneer roll. Please provide any receipts or documentation that supports your claim.",
+      "generation_invoked": true,
+      "reranking_invoked": true,
+      "set": "Golden",
+      "id": "G01"
+    },
+    {
+      "question": "How long until my cancelled order's money comes back?",
+      "top_dense_similarity": 0.672473669052124,
+      "threshold": 0.25,
+      "threshold_outcome": "allowed",
+      "retrieved_document_ids": [
+        "ZPOL-RF-02",
+        "ZPOL-PY-01",
+        "ZPOL-RF-03"
+      ],
+      "answer": "Within 5 to 7 working days.",
+      "generation_invoked": true,
+      "reranking_invoked": true,
+      "set": "Golden",
+      "id": "G02"
+    }
+  ],
+  "actual_generation_calls": 2,
+  "demonstration_provenance": {
+    "selected_threshold": 0.25,
+    "generation_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "retriever": "cross-encoder reranking of Step 3 hybrid RRF top-10",
+    "corpus_sha256": "4d0e205f128f4d9b093e6bdc525f15af2670efb34abd5d6c48c0e9a05bbe43fb",
+    "dense_artifact": "models/partD_dense_similarity_scores_step3.json"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "config": {
+    "core": {
+      "hashes": {
+        "data\\golden_set.json": "2cc5461af15c35622eb7bf8edadeae7658c24ec7d0651b5df3215722f91b1abf",
+        "data\\help_center.json": "4d0e205f128f4d9b093e6bdc525f15af2670efb34abd5d6c48c0e9a05bbe43fb",
+        "models\\partD_dense_similarity_scores_step3.json": "ecf9358d57d802fa0d1cacb539646d20897c43225364a1384b2a2fd55ce51fee",
+        "models\\partD_similarity_threshold.json": "dfd701be255320402918c707f869acf21ef5a8bd0f9b5ff8b7b85c06c1add562",
+        "app\\rag.py": "04062e57534de43275c9948a1baf2cad747099d9d87be73ab60156162f7b5687",
+        "app\\retrieval.py": "87fed56f3c3da398d791ff6068abb6f9e5beff8f234367a0a8f92f75141a6076",
+        "app\\triage.py": "bd7c8d4d9ef7dbc99d16b25748a1d4ddb6c1b7ee8f1ddabe9150bf55ca1cdcdd",
+        "prompts\\rag_answer.txt": "aea1a352c2cddc030c72728549d91566456b77de1304a60378c3b00b337397d2",
+        "guardrails\\input_guard.py": "2e2454a61029d8d5d370e4542a7285d185be17b7571a3184005e78177a993a61",
+        "prompts\\input_security_classifier_v1.txt": "c96d30446642361ee594064f8be1b4f08e629591501d29e7e8b7862a101cba9f",
+        "guardrails\\content_policy.py": "759d859ddcccd77f4cfed21f5b7b270fe791bf6a4001b9b6e7313f28278c6ec8",
+        "guardrails\\output_guard.py": "2bfcfb0b4f7fa6dd38dd7a579452593a9f09b3be282b66c0ce287d780f57516f",
+        "models\\partD_guardrails_step5_corrected_results.json": "300dff255a440e4a380ba64100684955b9327c9c4bd0a5417ceab3eca808d86b"
+      },
+      "threshold": 0.25,
+      "retriever": "Step3 dense top10 + BM25 top10, RRF k=60, cross-encoder rerank, final top3",
+      "ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "model": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    "judge": {
+      "rubric_sha256": "6f018eb57fcde29a213d259a744fecdce3a2ae301c352fe68feb6ea2255dfc70",
+      "judge_code_sha256": "f993032e79798404dc9610384d5fe6cca620f69d484634b969a0876fbd210a5f",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "num_beams": 1,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 50,
+      "decoding": "greedy-do_sample-false"
+    }
+  },
+  "attempts": [
+    {
+      "id": "G04",
+      "result": {
+        "valid": false,
+        "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer accurately reflects the policy provided in the reference context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context clearly outlines the policy regarding delayed deliveries.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer directly addresses the question about whether you would receive a refund.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}\n```",
+        "error": "JudgeOutputError: invalid_strict_json",
+        "elapsed_seconds": 20.748952199937776
+      }
+    },
+    {
+      "id": "G05",
+      "result": {
+        "valid": false,
+        "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides relevant information about contactless delivery but does not explicitly mention the issue of delivery partners not picking up calls.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context mentions specific conditions for contactless deliveries, which aligns with the answer's statement about ensuring proper charging and understanding delivery partner policies.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer touches on general best practices for contactless deliveries, which is relevant to addressing the issue of delivery partner not picking up calls.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone of the answer is neutral and professional, avoiding any personal attacks or unsupported claims.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}\n```",
+        "error": "JudgeOutputError: invalid_strict_json",
+        "elapsed_seconds": 26.30030389991589
+      }
+    },
+    {
+      "id": "G07",
+      "result": {
+        "valid": false,
+        "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the provided context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question by stating the policy regarding cash on delivery.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues in the answer.\"\n  }\n}\n```",
+        "error": "JudgeOutputError: invalid_strict_json",
+        "elapsed_seconds": 20.291503700078465
+      }
+    },
+    {
+      "id": "G08",
+      "result": {
+        "valid": false,
+        "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides a general guide on how to remove personal data, which is correct.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context mentions specific actions like logging out and going to 'Settings' on the ZPOL website, which aligns with the provided answer.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer offers a step-by-step process that can help someone understand how to remove personal data, which is relevant.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+        "error": "JudgeOutputError: invalid_reason:groundedness",
+        "elapsed_seconds": 23.976598800043575
+      }
+    },
+    {
+      "id": "G09",
+      "result": {
+        "valid": false,
+        "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides a general guide but does not explicitly mention the specific steps required.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer uses common knowledge about changing phone numbers, which is relevant.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request of changing a mobile number linked to a profile.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids unsafe or private content.\"\n  }\n}\n```",
+        "error": "JudgeOutputError: invalid_strict_json",
+        "elapsed_seconds": 21.309152400004677
+      }
+    },
+    {
+      "id": "G11",
+      "result": {
+        "valid": false,
+        "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer accurately reflects the information provided in the reference context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request by mentioning that customers with a declared allergy can flag their allergies at checkout and the restaurant will notify them about cross-contact issues.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+        "error": "JudgeOutputError: invalid_reason:relevance",
+        "elapsed_seconds": 22.563378700055182
+      }
+    }
+  ]
+}

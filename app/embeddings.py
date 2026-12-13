@@ -93,8 +93,7 @@ def load_embedding_model() -> SentenceTransformer:
     return SentenceTransformer(
         EMBEDDING_MODEL_ID,
         device="cpu",
-        model_kwargs={"local_files_only": True},
-        tokenizer_kwargs={"local_files_only": True},
+        local_files_only=True,
     )
 
 
@@ -264,3 +263,4 @@ def open_verified_policy_collection(
     ordered = np.stack([vectors_by_id[item["doc_id"]] for item in corpus])
     validate_normalized_vectors(ordered, (len(corpus), EXPECTED_DIMENSION))
     return collection, vectors_by_id
+

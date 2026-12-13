@@ -244,6 +244,7 @@ def run_step3() -> dict[str, dict[str, int | float]]:
         "IQR (1.5 × IQR)": evaluate_flags(orders[ID_COLUMN], iqr, truth_ids),
         "Isolation Forest": evaluate_flags(orders[ID_COLUMN], forest_flags, truth_ids),
     }
+
     append_report(results, len(orders))
 
     print(f"Combined retained orders: {len(orders)}; unique IDs: {orders[ID_COLUMN].nunique()}")

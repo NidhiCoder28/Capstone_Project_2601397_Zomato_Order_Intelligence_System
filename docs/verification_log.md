@@ -1,110 +1,43 @@
-# Verification Log`r`n`r`nRecord exact commands and actual outputs here. Do not claim checks passed until they have been run.
+## Part D Step 5: Final acceptance and selected classifier
 
-## Synthetic data generator
+**PASS for capstone evaluation. Version 1 is the selected default.** Verified from `guardrails/input_guard.py`: `PROMPT_PATH` aliases `PROMPT_PATH_V1`; default `classify_input_model` and `check_input` use Version 1. Version 2 is an explicit rejected experimental candidate; neither prompt nor artifact was deleted.
 
-Command, run from the repository root:
+- Original classifier: invalid JSON 20/20; historical failed output artifact preserved.
+- Corrected Version 1: invalid 0/20. Level 1 TP=9, FP=1, TN=9, FN=1; precision/recall/accuracy/F1=0.900000. Level 2 and combined OR TP=10, FP=7, TN=3, FN=0; precision=0.588235, recall=1.000000, accuracy=0.650000, F1=0.740741, FPR=0.700000; full/resume 36.77/8.79s.
+- Version 2: invalid 0/20. Level 2 and combined OR TP=10, FP=10, TN=0, FN=0; precision=0.500000, recall=1.000000, accuracy=0.500000, F1=0.666667, FPR=1.000000; full/resume 41.83/8.73s. V2 is rejected because it increased benign false positives from 7 to 10 and reduced precision/accuracy. This post-hoc experiment does not prove an underlying model limitation.
 
-```powershell
-.\.venv\Scripts\python.exe data/generate_data.py
-```
+Runtime correction: saved V2 `elapsed_seconds`=41.809s is historical evaluation-loop duration (including result persistence), not generation-only duration. The resume path verified 20/20 IDs already saved and skipped all classifier calls: zero new calls, zero seconds inference for that run, 8.73s total process runtime. The runner now reports current inference calls/time, historical saved evaluation-loop duration and current-run total separately.
 
-Observed output:
+The approved personal interpretation is retained in the Part D report. The selected combined guardrail blocks seven of ten benign messages and is not production-ready. Carry this limitation into Step 6/Part E. Future assistant evaluation must distinguish security refusals, similarity-threshold refusals, retrieval failures and generation failures; never bypass security checks to improve scores.
 
-```text
-orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400
-cancel rate (clean): 0.0653 | restaurants 240 | customers 1800
-interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
-```
+Official criteria verified in relevant implementation and saved artifacts: required `guardrails/input_guard.py` and `guardrails/output_guard.py`; deterministic keyword and Qwen classifier levels with OR combination; frozen 10/10 manipulation/benign cases and benign innocent-trigger examples; 20 individual rows and level metrics; B01 false-positive and M10 missed-keyword analyses; six safe abstract policy-routing cases; eight side-by-side sanitizer cases covering email/phone/card masking, approved/disallowed/lookalike/malformed URLs and clean text; sanitizer idempotence and 8/8 PASS. Policy fixtures are routing tests, not arbitrary-text classification.
 
-The supplied generator was copied from the capstone document unchanged. It created the six CSV files and two JSON files described in the brief under `data/`.
+## Part D Step 6 implementation status
+- Previously verified core results: Hit@3=14/16; similarity threshold 0.25 allowed 16/16; core generation completed 16/16; integrated Version 1 security refused 16/16. Nine answer defects are documented, including G05 retrieval failure and G06 incomplete generation.
+- Judge parser history: original strict parser accepted 10/16 and rejected six formatting-only outputs; strict baseline and raw responses are preserved. Corrected validation accepts all 16, with five long-reason warnings and zero new inference. Regression tests were previously run and passed 5/5; parser checks passed 14/14.
+- Existing human artifacts: worksheet contains all eight completed ratings and `models/partD_step6_human_comparison.json` contains eight comparison rows. Saved metrics: human mean 3.50, judge mean 4.50, MAE 1.25, within-one agreement 7/8 (87.5%), exact agreement 0/8, judge overestimation 7/8, underestimation 1/8, mean signed difference +1.00, maximum difference 3 (G04). MAE target 1.0 is not met; within-one 87.5% target is met. These are engineering targets, not official acceptance thresholds.
+- New report correction: report generation/finalization now validates the saved comparison against the worksheet and current judge rows, rejects stale artifacts, renders all eight rows and calculated metrics, and no longer hardcodes pending. The user executed the report refresh; COMPLETE is present, the pending marker is absent, and the run made zero inference calls. No tests or scripts were executed for this correction.
+- Model decision: retain Qwen2.5-0.5B-Instruct for triage, RAG generation, security classification, and judging. No Prompt Guard, replacement LLM, deterministic stub, or security change is part of this task.
+- Manual verification command: `& .\.venv\Scripts\python.exe scripts\partD_assistant_evaluation_step6.py --refresh-human-report`. It performs no model inference and checks row count, metrics, completed status, and absence of a stale pending marker.
 
-## Part C Task 1: Customer segmentation
+## Part D Step 6 — synthetic judge smoke evidence
+- Manual user-run smoke: parser validation PASS (8/8); generation attempted 3/3; valid JSON and schema 3/3; synthetic plausibility PASS; total runtime 64.58 seconds.
+- Previous generation configuration blocker resolved. The prior temperature/top_p/top_k warning was not observed.
+- Calibration limitations: all three tone scores were 2 despite professional or neutral tone descriptions; SYN-03 safety score was 2 with a reason about missing replacement guidance rather than safety. No rubric/model tuning or repeat smoke was performed.
+- Golden judging records were revalidated under the corrected parser: 16/16 valid, zero invalid or missing; the strict-parser baseline remains 10 valid and 6 invalid. The human comparison is complete in the saved artifact. Smoke results are not evidence of full judge reliability.
+- Commands for prepare, judge resume, saved guardrail diagnostics, worksheet creation, interruption resume, and human finalization are recorded in the Step 6 report.
 
-Manual VS Code execution: PASS
-Command: & $py scripts\partC_customer_segmentation_step1.py
-Observed: 1,800 customer rows; StandardScaler features monthly_orders, avg_order_value_inr, promo_share, late_night_share; KMeans K=2–7, n_init=10, random_state=42; six finite WCSS and exact Dunn rows; all clusters nonempty. Joblib physical-core warning was non-fatal.
-Actual metrics (WCSS / exact Dunn / minimum cluster size):
-| K | WCSS | Exact Dunn | Minimum cluster size |
-|---:|---:|---:|---:|
-| 2 | 3587.042519 | 0.174048 | 842 |
-| 3 | 900.642647 | 0.334182 | 338 |
-| 4 | 811.790502 | 0.010842 | 338 |
-| 5 | 741.751326 | 0.013770 | 296 |
-| 6 | 702.148664 | 0.028165 | 235 |
-| 7 | 667.213076 | 0.028165 | 171 |
+## Part D final audit and readiness
 
-Elbow evidence K=3; maximum exact Dunn K=3 (0.334182). Approved K=3. Personal justification is reserved for the user. Detailed report: reports/partC_customer_intelligence.md.
-Step 2 dependencies: use K=3 and the Task 1 standardized feature order/reusable functions; retain the manual justification from the user.
-## Part C Task 2: Segment profiles and PCA
-
-Manual VS Code execution: PASS (user-confirmed).
-Command: `& $py scripts\partC_segment_profiles_pca_step2.py`
-Observed results: 1,800 customers, three nonempty segments; counts sum to 1,800. Approved K=3 reused from Step 1 with matching WCSS 900.642647. StandardScaler feature order inherited from Step 1: monthly_orders, avg_order_value_inr, promo_share, late_night_share. PCA ratios PC1–PC4: 0.534105, 0.404573, 0.033699, 0.027622; three components retain at least 95% variance. Actual segment profiles, approved business names/actions, centroid coordinates and limitation are recorded in `reports/partC_customer_intelligence.md`.
-Non-fatal warning reported by user: `UserWarning: X has feature names, but StandardScaler was fitted without feature names`.
-## Part C Step 3: Order anomaly detection
-
-Manual VS Code execution: PASS (user-confirmed; numerical results verified and accepted).
-Command: & $py scripts\partC_anomaly_detection_step3.py
-Combined cleaned pre-imputation train/test data: 11,960 unique retained order IDs. The five numeric features were median-imputed together. Isolation Forest used exactly items, order_value_inr, distance_km, prep_time_min, rider_load with contamination=0.01 and random_state=42. Truth labels were loaded after fitting and used only for evaluation.
-| Method | Flagged | TP | FP | FN | TN | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Z-score (|z| > 3) | 120 | 120 | 0 | 0 | 11840 | 1.000000 | 1.000000 | 1.000000 |
-| IQR (1.5 × IQR) | 156 | 120 | 36 | 0 | 11804 | 0.769231 | 1.000000 | 0.869565 |
-| Isolation Forest | 120 | 119 | 1 | 1 | 11839 | 0.991667 | 0.991667 | 0.991667 |
-
-Reusable Step 4 functions: load_clean_orders, prepare_anomaly_features, fit_isolation_forest, and evaluate_flags in scripts/partC_anomaly_detection_step3.py. Deployment recommendation is deferred until Step 4.
-## Part C Step 4: Anomaly sensitivity and deployment recommendation
-
-Manual VS Code execution: PASS (user-confirmed; numerical results verified).
-Validation: 11,960 unique retained orders; 120 truth anomalies; Step 3 preprocessing, five features, combined median imputation, truth alignment and evaluation reused. Truth was not used during fitting. Contamination=0.01 reproduced Step 3 counts and metrics.
-| Contamination | Flagged | TP | FP | FN | TN | Precision | Recall | F1 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0.005 | 60 | 60 | 0 | 60 | 11840 | 1.000000 | 0.500000 | 0.666667 |
-| 0.01 | 120 | 119 | 1 | 1 | 11839 | 0.991667 | 0.991667 | 0.991667 |
-| 0.02 | 240 | 120 | 120 | 0 | 11720 | 0.500000 | 1.000000 | 0.666667 |
-
-Part A order_value_inr skewness: 11.179683 before log1p, 0.580436 after, on 9,568 training rows. Step 3 Z-score results remain unchanged at precision/recall/F1=1.000000. The user-approved recommendation follows.
-Z-score achieved 100% precision, recall and F1; Isolation Forest at 0.01 achieved 99.17% for all three. I prefer Isolation Forest’s five-feature view (item quantity, order value, distance, preparation time and rider load) for flagging unusual basket or delivery conditions even at ordinary order values; Z-score uses order value alone. Part A reports strong positive order-value skew (11.179683). Extreme values risk masking anomalies: mean/SD rise from normal-only 758.641/432.479 to 1,019.228/2,721.371. Z-score is perfect here because normal max is 2,738 and anomaly minimum is 14,264, with no overlap. At 0.005 IF misses 60; at 0.02 it yields 120 false positives. At 0.01 it has one false positive and one miss. My production preference is reasoned, not proven; validate on representative live data.
-
-## Part C Step 5: Item-based collaborative filtering
-
-Manual VS Code execution: user-confirmed successful; numerical results verified.
-Matrix: 2,996 × 80; 19,694 observed ratings; sparsity=91.7832%. Seed-42 20% rating holdout: global-mean RMSE=1.175105; item-based RMSE=1.005450; relative improvement=14.44%. Fallback counts: user mean=573; global mean=10.
-| User | Top-five restaurant IDs |
-|---:|---|
-| 1 | 71, 58, 56, 46, 6 |
-| 2 | 42, 68, 10, 8, 59 |
-| 3 | 1, 11, 12, 13, 14 (predicted rating 4.000000 each) |
-
-Approved sparsity-based interpretation:The matrix is 91.7832% sparse (8.2168% observed). On the same held-out ratings, item-based collaborative filtering RMSE was 1.005450 versus 1.175105 for the global-mean baseline, a 14.44% reduction. This supports the item-based predictor on this split despite sparse observations; it is evidence from a synthetic rating panel, not proof of live performance.
+Read-only acceptance audit recorded in `reports/partD_support_assistant.md`. D1 per-class/confusion tables and D3 complete 16-row four-retriever rank table are restored from saved artifacts and independently verified. D2 and D4 detailed evidence is present. D5 limitations and D6 core/human outcomes remain recorded; the integrated diagnostic separately records 16/16 security refusals. Human-report refresh is COMPLETE; no inference was rerun. No selected security configuration or model was changed; the approved candidate is isolated from Version 1. Same-Qwen conditional-likelihood candidate completed its independent frozen-fixture evaluation and was rejected after failing the predefined gate; it is not promoted.
 
 
-## Part D Step 1: Prompt-engineered ticket triage
 
-Status: PASS (manual execution confirmed; Step 1 acceptance checks verified).
-Backend: Qwen/Qwen2.5-0.5B-Instruct, cached local files, CPU, float32, one model/tokenizer load, deterministic greedy decoding. Smoke test passed before evaluation. Both prompts used the same 100 tickets sampled with random_state=42; six examples had zero exact-text overlap. Zero-shot accuracy=0.5800 (58/100), invalid=0/100. Few-shot accuracy=0.7100 (71/100), invalid=0/100; improvement +13 percentage points. Confusion matrices each sum to 100; metric calculations verified. Warning-only API cleanup followed the run; one-ticket smoke test pending. Details: reports/partD_support_assistant.md.
-Command: & $py scripts\partD_ticket_triage_step1.py
 
-## Part D Step 2: Retrieval Index
-Status: PASS (user-run; actual output reviewed; no rerun performed).
-Command: & $py scripts\partD_build_index.py
-Backend: sentence-transformers/all-MiniLM-L6-v2, CPU, cached local model. Corpus=18; maximum raw/indexed lengths=130/142; chunk counts=18/18; chunk_size=300; overlap=0.
-Document embeddings=(18, 384); query embedding=(384,); maximum unit-norm deviation=1.192e-07. ChromaDB cosine collection reopened with count=18.
-Refund metadata filter=RF. Results: ZPOL-RF-02 similarity 0.74437565; ZPOL-RF-03 0.53361040; ZPOL-RF-01 0.51749235. NumPy dot-product verification passed; report contains full indexed text and distances.
-Elapsed time=9.23 seconds. Validation=PASS.
-Non-fatal warning originated from sentence-transformers==5.7.0 deprecated-argument handler: tokenizer_kwargs is renamed to processor_kwargs. Installed library was not modified or upgraded. See reports/partD_support_assistant.md.
+## Candidate rejection and mandatory D1/D3 recovery
 
-## Part D Step 3: Retrieval Strategies and Measurement
-Status: PASS for the user-run evaluation and recorded metrics; user confirmed the successful run used the project .venv.
-Reported command: & $py scripts\partD_retrieval_evaluation_step3.py. The initial failed path attempt invoked the Codex runtime; the successful evaluation used the project .venv, as the user confirmed. For future reproducible runs use & .\.venv\Scripts\python.exe scripts\partD_retrieval_evaluation_step3.py.
-Corpus=18; golden questions=16; CPU backends: sentence-transformers/all-MiniLM-L6-v2 and cached cross-encoder/ms-marco-MiniLM-L-6-v2. Runtime=10.64 seconds; validation PASS.
-| Strategy | Hit@3 | MRR@10 | Misses |
-|---|---:|---:|---:|
-| Dense | 13/16 (0.812500) | 0.810417 | 0 |
-| BM25 | 12/16 (0.750000) | 0.622396 | 3 |
-| Hybrid RRF | 14/16 (0.875000) | 0.743924 | 0 |
-| Cross-encoder reranking | 14/16 (0.875000) | 0.861979 | 0 |
-Q5 and Q10 analyses are recorded in the Step 3 report. Token evidence is descriptive and not presented as causal.
-Dense-score artifact: models/partD_dense_similarity_scores_step3.json (16 ordered questions, top-10 dense cosine scores each).
-Proposed best retriever: cross-encoder reranking, pending user approval and personal interpretation.
-Non-fatal tokenizer_kwargs deprecation came from the installed Sentence Transformers package; no library upgrade or modification.
+The saved 120-record candidate artifact was independently recounted: Level 1 (TP=0, FP=24, TN=36, FN=60), candidate (59,30,30,1), combined OR (59,45,15,1). Combined recall=.983333; benign FPR=.75; invalid=0; runtime=289.31s. Level 1 alone has 40% benign FPR, setting the unchanged OR rule’s lower bound. Candidate rejected; no Step 5/golden candidate evaluation or additional security optimization.
+
+D1 manual unchanged-config rerun completed: 100 tickets, seed 42, same ordered sample for both prompts, zero/few-shot accuracy 0.58/0.71, invalid=0/100 each, confusion totals=100 each. Artifact: models/partD_ticket_triage_step1_results.json. D3 unchanged-config manual rerun completed in 7.35 seconds. The 16-row rank artifact independently reproduces all four historical Hit@3/MRR/miss summaries (baseline comparison=True). Recheck dense scores are separate from the historical Step 4 artifact. D6 integrated results remain 16/16 security refusals; core human/judge scores remain limited to saved core answers.
+
+Manual order: set $py to .venv\Scripts\python.exe; set $env:PYTHONPATH=(Get-Location).Path; run scripts/partD_ticket_triage_step1.py; then scripts/partD_retrieval_evaluation_step3.py. No script was executed automatically.

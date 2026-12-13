@@ -1,6 +1,8 @@
 """Part D Step 1: prompt-based triage evaluation using local Qwen."""
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 import sys
@@ -27,6 +29,7 @@ from app.triage import (  # noqa: E402
 DATA_PATH = ROOT / "data" / "tickets.csv"
 PROMPTS_DIR = ROOT / "prompts"
 REPORT_PATH = ROOT / "reports" / "partD_support_assistant.md"
+RESULT_PATH = ROOT / "models" / "partD_ticket_triage_step1_results.json"
 EVALUATION_SIZE = 100
 SAMPLE_SEED = 42
 EXPECTED_COLUMNS = ("ticket_id", "text", "category")
@@ -118,6 +121,7 @@ def evaluate_prompt(
     examples: list[dict[str, str]] | None,
 ) -> dict[str, Any]:
     predictions: list[str | None] = []
+    per_ticket: list[dict[str, Any]] = []
     invalid_errors: Counter[str] = Counter()
     invalid_count = 0
     for row in evaluation.itertuples(index=False):
@@ -129,6 +133,12 @@ def evaluate_prompt(
             invalid_count += 1
             invalid_errors.update(exc.error_types)
         predictions.append(prediction)
+        per_ticket.append({
+            "ticket_id": str(row.ticket_id),
+            "expected": str(row.category),
+            "prediction": prediction,
+            "valid": prediction is not None,
+        })
 
     actual = evaluation["category"].astype(str).tolist()
     matrix = np.zeros((len(ALLOWED_CATEGORIES), len(ALLOWED_CATEGORIES)), dtype=int)
@@ -175,6 +185,7 @@ def evaluate_prompt(
         raise AssertionError("A reported metric is outside [0, 1] or non-finite")
     return {
         "predictions": predictions,
+        "per_ticket": per_ticket,
         "ticket_ids": evaluation["ticket_id"].tolist(),
         "invalid_count": invalid_count,
         "invalid_rate": invalid_rate,
@@ -265,6 +276,64 @@ def update_report(section: str) -> None:
         handle.write(updated)
 
 
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save_evaluation_artifact(evaluation, examples, zero_result, few_result, smoke_category) -> Path:
+    sample = [
+        {"ticket_id": str(row.ticket_id), "expected": str(row.category)}
+        for row in evaluation.itertuples(index=False)
+    ]
+    sample_sha = hashlib.sha256(
+        json.dumps(sample, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+    def result_record(result):
+        return {
+            "accuracy": float(result["accuracy"]),
+            "correct": int(result["correct"]),
+            "invalid_count": int(result["invalid_count"]),
+            "invalid_rate": float(result["invalid_rate"]),
+            "invalid_errors": result["invalid_errors"],
+            "valid_count": int(result["valid_count"]),
+            "category_order": list(ALLOWED_CATEGORIES),
+            "per_class_metrics": result["class_metrics"],
+            "confusion_matrix": np.asarray(result["matrix"], dtype=int).tolist(),
+            "per_ticket_predictions": result["per_ticket"],
+        }
+
+    payload = {
+        "schema_version": 1,
+        "step": "Part D Step 1 ticket triage",
+        "model_id": MODEL_ID,
+        "backend": backend_description(),
+        "decoding": {"do_sample": False, "max_new_tokens": 64, "device": "cpu", "dtype": "float32"},
+        "sample": {
+            "size": EVALUATION_SIZE,
+            "random_state": SAMPLE_SEED,
+            "ticket_ids_in_order": [row["ticket_id"] for row in sample],
+            "sha256": sample_sha,
+        },
+        "few_shot_examples": examples,
+        "smoke_test_category": smoke_category,
+        "prompts_sha256": {
+            "zero_shot": _sha256_file(PROMPTS_DIR / "triage_zero_shot.txt"),
+            "few_shot": _sha256_file(PROMPTS_DIR / "triage_few_shot.txt"),
+        },
+        "source_sha256": {
+            "tickets_csv": _sha256_file(DATA_PATH),
+            "script": _sha256_file(Path(__file__).resolve()),
+        },
+        "zero_shot": result_record(zero_result),
+        "few_shot": result_record(few_result),
+    }
+    RESULT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = RESULT_PATH.with_suffix(RESULT_PATH.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(RESULT_PATH)
+    return RESULT_PATH
+
 def run() -> None:
     tickets = load_tickets()
     evaluation, examples = select_evaluation_and_examples(tickets)
@@ -292,6 +361,7 @@ def run() -> None:
     if zero_result["ticket_ids"] != evaluation_ids or few_result["ticket_ids"] != evaluation_ids:
         raise AssertionError("Zero-shot and few-shot evaluations do not share identical ticket IDs/order")
 
+    artifact_path = save_evaluation_artifact(evaluation, examples, zero_result, few_result, smoke_category)
     section = _render_report(evaluation, examples, zero_result, few_result, smoke_category)
     update_report(section)
     print(f"Backend: {backend_description()}")
@@ -306,6 +376,7 @@ def run() -> None:
     )
     print(f"Few-shot example categories: {', '.join(example['category'] for example in examples)}; text overlap=0")
     print("Validation: PASS")
+    print(f"Saved per-ticket prediction artifact: {artifact_path}")
     print(f"Report updated: {REPORT_PATH}")
 
 
@@ -315,3 +386,4 @@ if __name__ == "__main__":
     except Exception as exc:
         print(f"Validation: FAIL ({exc})")
         raise
+

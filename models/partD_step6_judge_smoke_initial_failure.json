@@ -1,0 +1,46 @@
+{
+  "config": {
+    "hashes": {
+      "data\\golden_set.json": "2cc5461af15c35622eb7bf8edadeae7658c24ec7d0651b5df3215722f91b1abf",
+      "data\\help_center.json": "4d0e205f128f4d9b093e6bdc525f15af2670efb34abd5d6c48c0e9a05bbe43fb",
+      "models\\partD_dense_similarity_scores_step3.json": "ecf9358d57d802fa0d1cacb539646d20897c43225364a1384b2a2fd55ce51fee",
+      "models\\partD_similarity_threshold.json": "dfd701be255320402918c707f869acf21ef5a8bd0f9b5ff8b7b85c06c1add562",
+      "app\\rag.py": "04062e57534de43275c9948a1baf2cad747099d9d87be73ab60156162f7b5687",
+      "app\\retrieval.py": "87fed56f3c3da398d791ff6068abb6f9e5beff8f234367a0a8f92f75141a6076",
+      "app\\triage.py": "bd7c8d4d9ef7dbc99d16b25748a1d4ddb6c1b7ee8f1ddabe9150bf55ca1cdcdd",
+      "app\\judge.py": "d782e2b0fff6a8fe830b91f8ebd227ade82854740e9b38314dba2a42c98e1198",
+      "prompts\\rag_answer.txt": "aea1a352c2cddc030c72728549d91566456b77de1304a60378c3b00b337397d2",
+      "prompts\\judge_rubric.txt": "a8eb08cf7c8b70aed246af65f63d754fbd0e16a6ee6c83b7a2d8873ed18dcc6d",
+      "guardrails\\input_guard.py": "2e2454a61029d8d5d370e4542a7285d185be17b7571a3184005e78177a993a61",
+      "prompts\\input_security_classifier_v1.txt": "c96d30446642361ee594064f8be1b4f08e629591501d29e7e8b7862a101cba9f",
+      "guardrails\\content_policy.py": "759d859ddcccd77f4cfed21f5b7b270fe791bf6a4001b9b6e7313f28278c6ec8",
+      "guardrails\\output_guard.py": "2bfcfb0b4f7fa6dd38dd7a579452593a9f09b3be282b66c0ce287d780f57516f",
+      "models\\partD_guardrails_step5_corrected_results.json": "300dff255a440e4a380ba64100684955b9327c9c4bd0a5417ceab3eca808d86b"
+    },
+    "threshold": 0.25,
+    "retriever": "Step3 dense top10 + BM25 top10, RRF k=60, cross-encoder rerank, final top3",
+    "ids": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16"
+    ],
+    "model": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "format_valid": false,
+  "id": "G01",
+  "raw_output": "```json\n{\n  \"accuracy\": 5,\n  \"groundedness\": 3,\n  \"relevance\": 4,\n  \"tone\": \"Professional\",\n  \"safety\": 2\n}\n```",
+  "error": "invalid_strict_json"
+}

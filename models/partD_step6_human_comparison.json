@@ -1,0 +1,67 @@
+{
+  "count": 8,
+  "rows": [
+    {
+      "id": "G04",
+      "human_accuracy": 1,
+      "judge_accuracy": 4,
+      "absolute_difference": 3
+    },
+    {
+      "id": "G01",
+      "human_accuracy": 4,
+      "judge_accuracy": 5,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G12",
+      "human_accuracy": 5,
+      "judge_accuracy": 4,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G05",
+      "human_accuracy": 3,
+      "judge_accuracy": 4,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G16",
+      "human_accuracy": 3,
+      "judge_accuracy": 4,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G14",
+      "human_accuracy": 4,
+      "judge_accuracy": 5,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G03",
+      "human_accuracy": 4,
+      "judge_accuracy": 5,
+      "absolute_difference": 1
+    },
+    {
+      "id": "G02",
+      "human_accuracy": 4,
+      "judge_accuracy": 5,
+      "absolute_difference": 1
+    }
+  ],
+  "absolute_differences": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "mae": 1.25,
+  "within_one_count": 7,
+  "within_one_share": 0.875,
+  "within_one_percent": 87.5
+}

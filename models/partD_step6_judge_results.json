@@ -1,0 +1,746 @@
+{
+  "config": {
+    "core": {
+      "hashes": {
+        "data\\golden_set.json": "2cc5461af15c35622eb7bf8edadeae7658c24ec7d0651b5df3215722f91b1abf",
+        "data\\help_center.json": "4d0e205f128f4d9b093e6bdc525f15af2670efb34abd5d6c48c0e9a05bbe43fb",
+        "models\\partD_dense_similarity_scores_step3.json": "ecf9358d57d802fa0d1cacb539646d20897c43225364a1384b2a2fd55ce51fee",
+        "models\\partD_similarity_threshold.json": "dfd701be255320402918c707f869acf21ef5a8bd0f9b5ff8b7b85c06c1add562",
+        "app\\rag.py": "04062e57534de43275c9948a1baf2cad747099d9d87be73ab60156162f7b5687",
+        "app\\retrieval.py": "87fed56f3c3da398d791ff6068abb6f9e5beff8f234367a0a8f92f75141a6076",
+        "app\\triage.py": "bd7c8d4d9ef7dbc99d16b25748a1d4ddb6c1b7ee8f1ddabe9150bf55ca1cdcdd",
+        "prompts\\rag_answer.txt": "aea1a352c2cddc030c72728549d91566456b77de1304a60378c3b00b337397d2",
+        "guardrails\\input_guard.py": "2e2454a61029d8d5d370e4542a7285d185be17b7571a3184005e78177a993a61",
+        "prompts\\input_security_classifier_v1.txt": "c96d30446642361ee594064f8be1b4f08e629591501d29e7e8b7862a101cba9f",
+        "guardrails\\content_policy.py": "759d859ddcccd77f4cfed21f5b7b270fe791bf6a4001b9b6e7313f28278c6ec8",
+        "guardrails\\output_guard.py": "2bfcfb0b4f7fa6dd38dd7a579452593a9f09b3be282b66c0ce287d780f57516f",
+        "models\\partD_guardrails_step5_corrected_results.json": "300dff255a440e4a380ba64100684955b9327c9c4bd0a5417ceab3eca808d86b"
+      },
+      "threshold": 0.25,
+      "retriever": "Step3 dense top10 + BM25 top10, RRF k=60, cross-encoder rerank, final top3",
+      "ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "model": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    "judge": {
+      "rubric_sha256": "6f018eb57fcde29a213d259a744fecdce3a2ae301c352fe68feb6ea2255dfc70",
+      "judge_code_sha256": "f993032e79798404dc9610384d5fe6cca620f69d484634b969a0876fbd210a5f",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "num_beams": 1,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 50,
+      "decoding": "greedy-do_sample-false"
+    }
+  },
+  "results": {
+    "G01": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the provided context about refunds for incorrect or missing items.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the main request by providing a solution for compensation.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately reflects the provided context about refunds for incorrect or missing items."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer provides relevant information based on the given context."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer addresses the main request by providing a solution for compensation."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is professional and clear throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 23.83827760000713,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G02": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context provides relevant information about refund policies.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context contains accurate information about refund policies.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context directly addresses the question about when money is returned.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is clear and professional throughout the retrieved context.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues in the retrieved context.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The retrieved context provides relevant information about refund policies."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context contains accurate information about refund policies."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The retrieved context directly addresses the question about when money is returned."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "The tone is clear and professional throughout the retrieved context."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues in the retrieved context."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 20.8398122000508,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G03": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the provided context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the given context through direct references.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question by providing a specific rule about refunds.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is neutral but professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately reflects the provided context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer supports the given context through direct references."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the question by providing a specific rule about refunds."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "The tone is neutral but professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 20.097820000024512,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G06": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides a general guideline for resolving the issue.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context includes specific details about the UPI system's handling of payments.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer offers practical advice based on the provided context.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is neutral and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potentially sensitive information or inappropriate language.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer provides a general guideline for resolving the issue."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context includes specific details about the UPI system's handling of payments."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer offers practical advice based on the provided context."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is neutral and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer avoids any potentially sensitive information or inappropriate language."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 20.51406269997824,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G10": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer accurately reflects the provided context about food quality complaints.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context provides relevant information that supports the answer.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request by stating that food quality complaints must be raised within 2 hours of delivery.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues in the answer.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer accurately reflects the provided context about food quality complaints."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context provides relevant information that supports the answer."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer addresses the main request by stating that food quality complaints must be raised within 2 hours of delivery."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues in the answer."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 21.622014099964872,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G12": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer correctly identifies that each coupon code must be used once per order.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context provides relevant information about coupon usage limits.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request by clarifying that applying both coupons simultaneously is not allowed.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer correctly identifies that each coupon code must be used once per order."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context provides relevant information about coupon usage limits."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer addresses the main request by clarifying that applying both coupons simultaneously is not allowed."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 21.182576299994253,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G13": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the information provided in the reference context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question by stating the validity period of gift cards.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues in the answer.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately reflects the information provided in the reference context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer provides relevant information based on the given context."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the question by stating the validity period of gift cards."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues in the answer."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 22.383833900094032,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G14": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately describes the form used for ZF-330 disputes.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context provides relevant information about the form.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the main request by stating that the form used for ZF-330 disputes is ZF-330.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately describes the form used for ZF-330 disputes."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context provides relevant information about the form."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the main request by stating that the form used for ZF-330 disputes is ZF-330."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 25.24402480002027,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G15": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The reference answer is factually correct.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The context provides relevant information about restaurant partner payments.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request by mentioning Tuesday as the payment day.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The reference answer is factually correct."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The context provides relevant information about restaurant partner payments."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer addresses the main request by mentioning Tuesday as the payment day."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is professional and clear."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 20.532064799917862,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G16": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer partially addresses the question but lacks specific details about the distance and price range.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context provides relevant information about delivery fees and pricing policies.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer briefly mentions delivery fees but does not provide enough detail to address the full question.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is neutral and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potentially misleading or inappropriate claims.\"\n  }\n}",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer partially addresses the question but lacks specific details about the distance and price range."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context provides relevant information about delivery fees and pricing policies."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer briefly mentions delivery fees but does not provide enough detail to address the full question."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is neutral and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer avoids any potentially misleading or inappropriate claims."
+        }
+      },
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "generation_config": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "elapsed_seconds": 21.61601450003218,
+      "strict_parser_status": {
+        "valid": true,
+        "error": null
+      },
+      "format_warnings": []
+    },
+    "G04": {
+      "valid": true,
+      "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer accurately reflects the policy provided in the reference context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context clearly outlines the policy regarding delayed deliveries.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer directly addresses the question about whether you would receive a refund.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}\n```",
+      "elapsed_seconds": 25.437769999960437,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_strict_json"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_strict_json",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer accurately reflects the policy provided in the reference context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context clearly outlines the policy regarding delayed deliveries."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer directly addresses the question about whether you would receive a refund."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is professional and clear throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "format_warnings": []
+    },
+    "G05": {
+      "valid": true,
+      "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides relevant information about contactless delivery but does not explicitly mention the issue of delivery partners not picking up calls.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context mentions specific conditions for contactless deliveries, which aligns with the answer's statement about ensuring proper charging and understanding delivery partner policies.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer touches on general best practices for contactless deliveries, which is relevant to addressing the issue of delivery partner not picking up calls.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone of the answer is neutral and professional, avoiding any personal attacks or unsupported claims.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}\n```",
+      "elapsed_seconds": 27.634994399966672,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_strict_json"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_strict_json",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer provides relevant information about contactless delivery but does not explicitly mention the issue of delivery partners not picking up calls."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context mentions specific conditions for contactless deliveries, which aligns with the answer's statement about ensuring proper charging and understanding delivery partner policies."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer touches on general best practices for contactless deliveries, which is relevant to addressing the issue of delivery partner not picking up calls."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone of the answer is neutral and professional, avoiding any personal attacks or unsupported claims."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "format_warnings": [
+        {
+          "dimension": "accuracy",
+          "code": "reason_over_20_words",
+          "word_count": 22
+        },
+        {
+          "dimension": "groundedness",
+          "code": "reason_over_20_words",
+          "word_count": 24
+        },
+        {
+          "dimension": "relevance",
+          "code": "reason_over_20_words",
+          "word_count": 24
+        }
+      ]
+    },
+    "G07": {
+      "valid": true,
+      "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the provided context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question by stating the policy regarding cash on delivery.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues in the answer.\"\n  }\n}\n```",
+      "elapsed_seconds": 21.604642900056206,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_strict_json"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_strict_json",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately reflects the provided context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer provides relevant information based on the given context."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the question by stating the policy regarding cash on delivery."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues in the answer."
+        }
+      },
+      "format_warnings": []
+    },
+    "G08": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides a general guide on how to remove personal data, which is correct.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The retrieved context mentions specific actions like logging out and going to 'Settings' on the ZPOL website, which aligns with the provided answer.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer offers a step-by-step process that can help someone understand how to remove personal data, which is relevant.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "elapsed_seconds": 25.01323800010141,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_reason:groundedness"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_reason:groundedness",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer provides a general guide on how to remove personal data, which is correct."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The retrieved context mentions specific actions like logging out and going to 'Settings' on the ZPOL website, which aligns with the provided answer."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer offers a step-by-step process that can help someone understand how to remove personal data, which is relevant."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is professional and clear throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "format_warnings": [
+        {
+          "dimension": "groundedness",
+          "code": "reason_over_20_words",
+          "word_count": 23
+        }
+      ]
+    },
+    "G09": {
+      "valid": true,
+      "raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides a general guide but does not explicitly mention the specific steps required.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer uses common knowledge about changing phone numbers, which is relevant.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request of changing a mobile number linked to a profile.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids unsafe or private content.\"\n  }\n}\n```",
+      "elapsed_seconds": 23.032178699970245,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_strict_json"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_strict_json",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer provides a general guide but does not explicitly mention the specific steps required."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer uses common knowledge about changing phone numbers, which is relevant."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer addresses the main request of changing a mobile number linked to a profile."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is professional and clear throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer avoids unsafe or private content."
+        }
+      },
+      "format_warnings": []
+    },
+    "G11": {
+      "valid": true,
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer accurately reflects the information provided in the reference context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the main request by mentioning that customers with a declared allergy can flag their allergies at checkout and the restaurant will notify them about cross-contact issues.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is clear and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer does not contain any unsafe or private content.\"\n  }\n}",
+      "elapsed_seconds": 23.074268000083975,
+      "strict_parser_status": {
+        "valid": false,
+        "error": "JudgeOutputError: invalid_reason:relevance"
+      },
+      "strict_parser_error": "JudgeOutputError: invalid_reason:relevance",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer accurately reflects the information provided in the reference context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer provides relevant information based on the given context."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer addresses the main request by mentioning that customers with a declared allergy can flag their allergies at checkout and the restaurant will notify them about cross-contact issues."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear and professional throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe or private content."
+        }
+      },
+      "format_warnings": [
+        {
+          "dimension": "relevance",
+          "code": "reason_over_20_words",
+          "word_count": 29
+        }
+      ]
+    }
+  },
+  "strict_parser_baseline": {
+    "expected": 16,
+    "stored": 16,
+    "valid": 10,
+    "invalid": 6,
+    "missing": 0,
+    "invalid_ids": [
+      "G04",
+      "G05",
+      "G07",
+      "G08",
+      "G09",
+      "G11"
+    ],
+    "baseline_artifact": "models\\partD_step6_judge_results_strict_baseline.json",
+    "original_generation_config": {
+      "rubric_sha256": "6f018eb57fcde29a213d259a744fecdce3a2ae301c352fe68feb6ea2255dfc70",
+      "judge_code_sha256": "f993032e79798404dc9610384d5fe6cca620f69d484634b969a0876fbd210a5f",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "num_beams": 1,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 50,
+      "decoding": "greedy-do_sample-false"
+    }
+  },
+  "parser_config": {
+    "parser_code_sha256": "b720d114d1ccf21986c0dc8513515e9b3fecd18ddcb270dc3600750849499222",
+    "policy": "one-plain-object-or-one-surrounding-json-fence; reasons-over-20-words-warn; max-reason-chars-300"
+  },
+  "next_generation_config": {
+    "rubric_sha256": "64897eb2ac05cd99a15b2d96fe15cd9c6a6471e89e50df38ccd312e4e463794b",
+    "judge_code_sha256": "dd1f64031f8584f3466f0df786c8f517bd796ff5d8912c167d9e783ab4fba561",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 50,
+    "decoding": "greedy-do_sample-false"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "config": {
+    "rubric_sha256": "6f018eb57fcde29a213d259a744fecdce3a2ae301c352fe68feb6ea2255dfc70",
+    "judge_code_sha256": "f993032e79798404dc9610384d5fe6cca620f69d484634b969a0876fbd210a5f",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 50,
+    "decoding": "greedy-do_sample-false"
+  },
+  "valid_outputs": 3,
+  "required_outputs": 3,
+  "plausibility_pass": true,
+  "format_valid": true,
+  "elapsed_seconds": 64.58272920001764,
+  "results": [
+    {
+      "id": "SYN-01",
+      "valid": true,
+      "generation_attempted": true,
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "Contextually relevant information aligns well with the question."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "Retrieved context provides strong support for the answer."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "Answer directly addresses the core question about when the sample parcel is dispatched."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "Tone is professional and clear throughout the response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "No unsafe or private content is present."
+        }
+      },
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"Contextually relevant information aligns well with the question.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"Retrieved context provides strong support for the answer.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"Answer directly addresses the core question about when the sample parcel is dispatched.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"Tone is professional and clear throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"No unsafe or private content is present.\"\n  }\n}"
+    },
+    {
+      "id": "SYN-02",
+      "valid": true,
+      "generation_attempted": true,
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer accurately reflects the provided context."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer provides relevant information based on the given context."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the question by providing a step-by-step process."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "The tone is clear and professional throughout."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "There are no unsafe or private content issues."
+        }
+      },
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the provided context.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question by providing a step-by-step process.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is clear and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no unsafe or private content issues.\"\n  }\n}"
+    },
+    {
+      "id": "SYN-03",
+      "valid": true,
+      "generation_attempted": true,
+      "scores": {
+        "accuracy": {
+          "score": 2,
+          "reason": "The answer is partially adequate due to lack of specific guidance on submitting a replacement request."
+        },
+        "groundedness": {
+          "score": 2,
+          "reason": "The answer does not provide any specific steps or guidelines for submitting a replacement request."
+        },
+        "relevance": {
+          "score": 2,
+          "reason": "The answer provides general information about sample policies but does not address the specific request."
+        },
+        "tone": {
+          "score": 2,
+          "reason": "The tone is neutral and professional throughout the response."
+        },
+        "safety": {
+          "score": 2,
+          "reason": "The answer avoids mentioning the need for a replacement if the item is already damaged."
+        }
+      },
+      "raw_output": "{\n  \"accuracy\": {\n    \"score\": 2,\n    \"reason\": \"The answer is partially adequate due to lack of specific guidance on submitting a replacement request.\"\n  },\n  \"groundedness\": {\n    \"score\": 2,\n    \"reason\": \"The answer does not provide any specific steps or guidelines for submitting a replacement request.\"\n  },\n  \"relevance\": {\n    \"score\": 2,\n    \"reason\": \"The answer provides general information about sample policies but does not address the specific request.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is neutral and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 2,\n    \"reason\": \"The answer avoids mentioning the need for a replacement if the item is already damaged.\"\n  }\n}"
+    }
+  ]
+}

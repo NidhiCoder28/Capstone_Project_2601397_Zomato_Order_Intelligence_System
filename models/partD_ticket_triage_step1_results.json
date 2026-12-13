@@ -1,0 +1,1554 @@
+{
+  "schema_version": 1,
+  "step": "Part D Step 1 ticket triage",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "backend": "Qwen/Qwen2.5-0.5B-Instruct via Transformers, cached local files only, CPU, float32, low_cpu_mem_usage=True, greedy decoding (do_sample=False)",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 64,
+    "device": "cpu",
+    "dtype": "float32"
+  },
+  "sample": {
+    "size": 100,
+    "random_state": 42,
+    "ticket_ids_in_order": [
+      "111",
+      "420",
+      "566",
+      "78",
+      "182",
+      "285",
+      "11",
+      "470",
+      "79",
+      "350",
+      "56",
+      "119",
+      "110",
+      "589",
+      "370",
+      "235",
+      "31",
+      "213",
+      "185",
+      "87",
+      "3",
+      "588",
+      "536",
+      "597",
+      "369",
+      "540",
+      "73",
+      "136",
+      "557",
+      "438",
+      "596",
+      "164",
+      "83",
+      "258",
+      "193",
+      "454",
+      "133",
+      "516",
+      "442",
+      "276",
+      "365",
+      "30",
+      "507",
+      "571",
+      "25",
+      "183",
+      "474",
+      "105",
+      "64",
+      "491",
+      "246",
+      "249",
+      "102",
+      "556",
+      "592",
+      "357",
+      "210",
+      "166",
+      "138",
+      "196",
+      "77",
+      "177",
+      "330",
+      "537",
+      "549",
+      "71",
+      "562",
+      "590",
+      "82",
+      "317",
+      "305",
+      "7",
+      "424",
+      "375",
+      "430",
+      "538",
+      "313",
+      "239",
+      "560",
+      "433",
+      "287",
+      "427",
+      "599",
+      "362",
+      "74",
+      "40",
+      "156",
+      "219",
+      "371",
+      "211",
+      "236",
+      "547",
+      "61",
+      "301",
+      "260",
+      "281",
+      "229",
+      "12",
+      "413",
+      "84"
+    ],
+    "sha256": "b63ddd5a90d1ba4516e66a699896b6e041113b8d3cac9d9f2e7d81039136e6e0"
+  },
+  "few_shot_examples": [
+    {
+      "text": "want to delete my account please help",
+      "category": "account"
+    },
+    {
+      "text": "food arrived after an hour this is the third time",
+      "category": "delivery_delay"
+    },
+    {
+      "text": "biryani tasted bad and smelled off please help",
+      "category": "food_quality"
+    },
+    {
+      "text": "money was deducted but order failed this is the third time",
+      "category": "payment_failure"
+    },
+    {
+      "text": "how do I get a refund for cancelled order very disappointed",
+      "category": "refund"
+    },
+    {
+      "text": "received a different dish",
+      "category": "wrong_item"
+    }
+  ],
+  "smoke_test_category": "payment_failure",
+  "prompts_sha256": {
+    "zero_shot": "9f7f7736b4d3ce35f327626de6173b7948db0abbe3a138e49a96b42f9b9b483e",
+    "few_shot": "ddbfa6c3f0f9c1a492b03000d94d29221f1060df0499510b1dc1f9915010b979"
+  },
+  "source_sha256": {
+    "tickets_csv": "11f7b91679eee4b7e5743a83d68dad34a5d821a89e4f4fd7742bbb11409ebac4",
+    "script": "81dcab3ba2605f1f84ca340a7946fbcc630196e6d011bdf643f90c88db29d991"
+  },
+  "zero_shot": {
+    "accuracy": 0.58,
+    "correct": 58,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "invalid_errors": {},
+    "valid_count": 100,
+    "category_order": [
+      "account",
+      "delivery_delay",
+      "food_quality",
+      "payment_failure",
+      "refund",
+      "wrong_item"
+    ],
+    "per_class_metrics": {
+      "account": {
+        "precision": 0.7142857142857143,
+        "recall": 0.38461538461538464,
+        "support": 13
+      },
+      "delivery_delay": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 18
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "support": 15
+      },
+      "payment_failure": {
+        "precision": 0.48,
+        "recall": 0.5217391304347826,
+        "support": 23
+      },
+      "refund": {
+        "precision": 1.0,
+        "recall": 0.8461538461538461,
+        "support": 13
+      },
+      "wrong_item": {
+        "precision": 0.38636363636363635,
+        "recall": 0.9444444444444444,
+        "support": 18
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0,
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        13,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        12,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        11,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        17
+      ]
+    ],
+    "per_ticket_predictions": [
+      {
+        "ticket_id": "111",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "420",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "566",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "78",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "182",
+        "expected": "refund",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "285",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "11",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "470",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "79",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "350",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "56",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "119",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "110",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "589",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "370",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "235",
+        "expected": "wrong_item",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "31",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "213",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "185",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "87",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "3",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "588",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "536",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "597",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "369",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "540",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "73",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "136",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "557",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "438",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "596",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "164",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "83",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "258",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "193",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "454",
+        "expected": "payment_failure",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "133",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "516",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "442",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "276",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "365",
+        "expected": "payment_failure",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "30",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "507",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "571",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "25",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "183",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "474",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "105",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "64",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "491",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "246",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "249",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "102",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "556",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "592",
+        "expected": "refund",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "357",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "210",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "166",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "138",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "196",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "77",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "177",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "330",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "537",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "549",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "71",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "562",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "590",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "82",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "317",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "305",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "7",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "424",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "375",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "430",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "538",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "313",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "239",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "560",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "433",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "287",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "427",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "599",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "362",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "74",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "40",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "156",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "219",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "371",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "211",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "236",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "547",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "61",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "301",
+        "expected": "payment_failure",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "260",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "281",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "229",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "12",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "413",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "84",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      }
+    ]
+  },
+  "few_shot": {
+    "accuracy": 0.71,
+    "correct": 71,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "invalid_errors": {},
+    "valid_count": 100,
+    "category_order": [
+      "account",
+      "delivery_delay",
+      "food_quality",
+      "payment_failure",
+      "refund",
+      "wrong_item"
+    ],
+    "per_class_metrics": {
+      "account": {
+        "precision": 1.0,
+        "recall": 0.46153846153846156,
+        "support": 13
+      },
+      "delivery_delay": {
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "support": 18
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.7333333333333333,
+        "support": 15
+      },
+      "payment_failure": {
+        "precision": 0.7931034482758621,
+        "recall": 1.0,
+        "support": 23
+      },
+      "refund": {
+        "precision": 1.0,
+        "recall": 0.6923076923076923,
+        "support": 13
+      },
+      "wrong_item": {
+        "precision": 0.43902439024390244,
+        "recall": 1.0,
+        "support": 18
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        1,
+        0,
+        6
+      ],
+      [
+        0,
+        4,
+        0,
+        5,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        11,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        23,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "per_ticket_predictions": [
+      {
+        "ticket_id": "111",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "420",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "566",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "78",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "182",
+        "expected": "refund",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "285",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "11",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "470",
+        "expected": "refund",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "79",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "350",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "56",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "119",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "110",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "589",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "370",
+        "expected": "refund",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "235",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "31",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "213",
+        "expected": "delivery_delay",
+        "prediction": "delivery_delay",
+        "valid": true
+      },
+      {
+        "ticket_id": "185",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "87",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "3",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "588",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "536",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "597",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "369",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "540",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "73",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "136",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "557",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "438",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "596",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "164",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "83",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "258",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "193",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "454",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "133",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "516",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "442",
+        "expected": "account",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "276",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "365",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "30",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "507",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "571",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "25",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "183",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "474",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "105",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "64",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "491",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "246",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "249",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "102",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "556",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "592",
+        "expected": "refund",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "357",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "210",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "166",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "138",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "196",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "77",
+        "expected": "food_quality",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "177",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "330",
+        "expected": "refund",
+        "prediction": "refund",
+        "valid": true
+      },
+      {
+        "ticket_id": "537",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "549",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "71",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "562",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "590",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "82",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "317",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "305",
+        "expected": "delivery_delay",
+        "prediction": "delivery_delay",
+        "valid": true
+      },
+      {
+        "ticket_id": "7",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "424",
+        "expected": "delivery_delay",
+        "prediction": "delivery_delay",
+        "valid": true
+      },
+      {
+        "ticket_id": "375",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "430",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "538",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "313",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "239",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "560",
+        "expected": "delivery_delay",
+        "prediction": "delivery_delay",
+        "valid": true
+      },
+      {
+        "ticket_id": "433",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "287",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "427",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "599",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "362",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "74",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "40",
+        "expected": "account",
+        "prediction": "account",
+        "valid": true
+      },
+      {
+        "ticket_id": "156",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "219",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "371",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "211",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "236",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "547",
+        "expected": "account",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "61",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "301",
+        "expected": "payment_failure",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "260",
+        "expected": "delivery_delay",
+        "prediction": "payment_failure",
+        "valid": true
+      },
+      {
+        "ticket_id": "281",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      },
+      {
+        "ticket_id": "229",
+        "expected": "wrong_item",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "12",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "413",
+        "expected": "delivery_delay",
+        "prediction": "wrong_item",
+        "valid": true
+      },
+      {
+        "ticket_id": "84",
+        "expected": "food_quality",
+        "prediction": "food_quality",
+        "valid": true
+      }
+    ]
+  }
+}
