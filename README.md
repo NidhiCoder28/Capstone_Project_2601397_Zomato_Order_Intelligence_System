@@ -36,3 +36,15 @@ D1 and D3 targeted reruns are complete. D1 artifact: models/partD_ticket_triage_
 - Set $env:PYTHONPATH = (Get-Location).Path.
 - Run scripts/partD_ticket_triage_step1.py, then scripts/partD_retrieval_evaluation_step3.py.
 No candidate or integrated answer inference should be run.
+
+## Part E E1 — FastAPI serving
+
+E1 acceptance checks: PASS based on the user's manual run. Policy routing 6/6 and benign-context checks 4/4 passed; all six valid endpoints returned HTTP 200; invalid items=0 returned HTTP 422. Five-row parity was ETA max difference 0 and cancellation-probability max difference 8.32667268469e-17. Startup pipeline/frequency-map checks passed. Cancellation flags were checked against the saved threshold. The selected V1 security guard refused both the manipulation and a legitimate support request; the latter remains a documented limitation, so API acceptance does not imply production readiness. The supplied terminal output did not include LASTEXITCODE. See reports/partE_serving_and_responsible_ai.md and docs/verification_log.md.
+## Part E E2 — Packaging
+
+E2: PASS using the project-permitted local Uvicorn alternative. Python 3.12.16 and pip check (no broken requirements) were reported. Docker Desktop 29.10.1 was installed, but its desktop-linux engine could not start because WSL was absent, so no image build or container run was performed. Static review confirms the slim Python 3.12 Dockerfile, CPU-only PyTorch installation, dependency-first copy/install sequence, and Uvicorn port 8000 command. Local Uvicorn startup completed and GET /health returned HTTP 200. Docker-specific support still needs provisioned Chroma and local model resources; missing resources trigger the existing safe refusal. See the Part E report and verification log for supplied output.
+## Part E E3 — Release Gates
+
+E3: PASS. The user-executed normal run passed data-quality, model, and output gates (exit 0). The simulated in-memory constant-items run correctly failed the data-quality gate and exited 1; original data and artifacts remained unchanged. Normal results: 9 raw / 29 transformed features, training minority share 6.54%, ETA RMSE 5.967334 vs 10.173997 limit (58.943036% reduction), cancellation average precision 0.195787 vs 0.131271 minimum (AP/positive-rate ratio approx. 2.983), and all 2,392 output rows passed. Historical comparisons matched. See the Part E report and verification log for per-check evidence and commands.
+The 5% minority-share threshold is configurable because naturally rare events may legitimately occur below this rate, requiring a lower domain-appropriate threshold.
+The simulated overall FAIL is expected negative-control behavior; the original-data release run passed, and simulation changed only an in-memory copy.

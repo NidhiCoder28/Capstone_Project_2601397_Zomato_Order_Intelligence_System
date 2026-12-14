@@ -4,8 +4,15 @@ __pycache__/
 venv/
 env/
 .env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
 .pytest_cache/
 logs/predictions.jsonl
+logs/predictions/
+logs/predictions*.jsonl
 vector_store/
 chroma_db/
 vector_store/partd_policy_index/

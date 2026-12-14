@@ -19,7 +19,7 @@
 - Report generator now reads and validates the human comparison JSON against the CSV and current judge records, rejects stale/malformed artifacts, renders all rows/metrics, and preserves COMPLETE status on regeneration. Human report refresh was user-executed; COMPLETE is present, no pending marker remains, and inference calls were zero.
 - Manual command: `& .\.venv\Scripts\python.exe scripts\partD_assistant_evaluation_step6.py --refresh-human-report` (no model inference; verifies eight rows, metrics, COMPLETE status and no pending marker).
 - Retain Qwen2.5-0.5B-Instruct for triage, answer generation, security classification and judging. No Prompt Guard, replacement LLM, deterministic stub or selected-runtime change. Keep MiniLM and cross-encoder unchanged.
-- Human accuracy reliability: MAE target not met, within-one target met; do not claim production readiness or add personal interpretation. No Part E work started.
+- Human accuracy reliability: MAE target not met, within-one target met; do not claim production readiness or add personal interpretation. E1 implementation has since started; E2–E7 remain pending.
 
 ## Part D final audit and approval checkpoint
 - D1–D4 previously verified aggregate outcomes: D1 accuracy 58%/71% with 0 invalid; D2 persisted 18-document cosine index; D3 cross-encoder Hit@3 14/16, MRR .861979; D4 threshold .25, combined correctness 83.33%, OOS 8/8. D1 per-class/confusion evidence is restored and saved; D2 and D4 tables are restored; D3 full rank table and aggregates are restored and baseline-matched.
@@ -33,8 +33,28 @@
 - D1 completed unchanged-config manual rerun; verified 100 aligned tickets, 100 confusion entries per prompt, zero invalid, accuracy 0.58/0.71. Artifact: models/partD_ticket_triage_step1_results.json. D3 unchanged-config rerun completed: Dense 13/16 (Hit@3=.812500, MRR=.810417); BM25 12/16 (.750000/.622396); Hybrid 14/16 (.875000/.743924); cross-encoder 14/16 (.875000/.861979). Historical baseline comparison=True; runtime=7.35s. Rank artifact: models/partD_retrieval_rank_table_step3.json; historical dense artifact preserved.
 - Candidate: rejected after independent evaluation; preserve artifact models/partD_security_likelihood_independent.json and the V1/V2 baselines. Stop security optimization.
 - Integrated Step 6 reuse requires exact question/context and matching prompt, model, retrieval and generation provenance. Saved core manifest lacks explicit model-weight/tokenizer revision and per-answer generation configuration; reuse remains unverified until those are matched. Do not generate answers or judges without separate approval.
+## Part E E1 — completed acceptance checks
+- Status: PASS based on user-reported manual execution (tests/api_checks.py); no execution was performed by the assistant.
+- Results: policy routing 6/6; benign-context checks 4/4; six valid endpoints HTTP 200; invalid items=0 HTTP 422; five-row ETA parity max difference 0; cancellation-probability parity max difference 8.32667268469e-17; security manipulation refused; legitimate support refused (known V1 limitation); startup pipeline/frequency-map checks PASS; overall validation PASS.
+- Cancellation flags are asserted against probability >= saved threshold; overall PASS indicates all five checks passed. Lifespan counter is initialized on the app instance before loading, increments only after successful artifact loads, and verifies two predictive pipelines per startup.
+- Process exit code was not included in the supplied terminal evidence. The run's final validation PASS was reported; LASTEXITCODE is not independently verified.
+- A nonfatal Transformers generation-configuration warning was observed; it did not prevent the reported checks from passing.
+- API acceptance is not production readiness. The selected V1 security guard refused the legitimate support query, preserving its known high false-positive limitation.
+- E2 is complete under the permitted local Uvicorn alternative; E3 completed and verified; E4–E7 remain pending.
+## Part E E2 — Packaging
+- Status: PASS under the explicitly permitted local Uvicorn verification alternative.
+- Python 3.12.16; pip check reported no broken requirements. Existing Part A–E pins were preserved.
+- Docker Desktop 29.10.1, build c48360f, context desktop-linux; engine unavailable because WSL was not installed. No Docker build/container run, WSL setup, downloads or dependency changes.
+- Static review PASS: Python 3.12 slim base; CPU-only torch 2.2.2+cpu installed before pinned requirements; requirements installed before app copy; Uvicorn binds 0.0.0.0:8000; no libgomp1 absent an actual XGBoost import failure. Ignore files cover caches, venvs, Chroma, logs and secrets while preserving model/data/prompt/report assets.
+- User-reported local Uvicorn startup succeeded; GET /health returned HTTP 200 and server shut down orderly. Exact process exit status and health body were not supplied.
+- Container requires Chroma and local model resources for support retrieval/generation. Their absence invokes the existing safe refusal. Docker behavior remains statically reviewed, not container-tested.
+- E3 completed and verified; E4–E7 remain pending.
 
-
-
-
-
+## Part E E3 — Release Gates (PASS)
+- User-run normal command: & $py mlops\pipeline_gates.py; all three gates PASS; process exit 0.
+- Data quality: 9 raw inputs from RAW_FEATURE_COLUMNS; each fitted pipeline produced 9,568x29 finite features with zero missing values and no constant inputs; cancelled classes {0,1}; minority share 0.0654264214 >=0.05.
+- Model: ETA RMSE 5.9673344233 <= 10.173997 (70% of training-mean baseline 14.534280865), a 58.943036% reduction; cancellation average precision 0.1957872811 >= 0.131271 (AP/positive-rate ratio approx. 2.983). No NaN probabilities. All historical comparisons MATCH.
+- Output: saved threshold 0.12; 2,392 binary predictions; all ETA predictions finite and >0 (minimum 23.4784952061). Historical Part B baseline/model/AP references matched within documented rounding tolerances.
+- User-run deliberate-failure command: & $py mlops\pipeline_gates.py --simulate-failure; original items had 21 unique values, in-memory copy set to 1; both preprocessing paths reported constant items. Data gate and overall result FAIL as intended; model/output gates PASS; exit 1. Original files/artifacts unchanged.
+- The 5% minority-share threshold is configurable because naturally rare events may legitimately occur below this rate, requiring a lower domain-appropriate threshold. Both binary classes remain required.
+- E4–E7 remain pending.

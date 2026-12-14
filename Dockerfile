@@ -5,12 +5,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# XGBoost uses the GNU OpenMP runtime on Linux.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt ./requirements.txt
+
+# Install the exact CPU-only PyTorch wheel first; requirements.txt keeps the shared pin.
+RUN python -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu \
+    --extra-index-url https://pypi.org/simple \
+    "torch==2.2.2+cpu"
+
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY . .
