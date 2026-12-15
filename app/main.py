@@ -13,12 +13,13 @@ from typing import Any, Literal
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 
 from src.features import RAW_FEATURE_COLUMNS, build_features
+from mlops.monitoring import MonitoringState, sanitize_prediction_event, PREDICTION_ENDPOINTS
 
 ROOT = Path(__file__).resolve().parents[1]
 ETA_PATH = ROOT / "models" / "eta_pipeline.joblib"
@@ -78,7 +79,8 @@ async def lifespan(application: FastAPI):
     application.state.cancel_version = _artifact_version(CANCEL_PATH)
     if application.state.startup_pipeline_artifact_loads != 2:
         raise RuntimeError("Expected each saved prediction pipeline to load once")
-    application.state.monitoring_hook = None  # E4 attaches its recorder here.
+    application.state.monitoring_state = MonitoringState(ROOT / "logs" / "predictions.jsonl")
+    application.state.monitoring_hook = sanitize_prediction_event
     yield
     application.state.eta_pipeline = None
     application.state.cancel_pipeline = None
@@ -110,17 +112,16 @@ def _is_resource_error(error: Exception) -> bool:
         return True
     return type(error).__module__.startswith(("chromadb.", "sentence_transformers.", "transformers.", "huggingface_hub."))
 
-def _emit_monitoring_event(endpoint: str, model_version: str, prediction: Any,
-                           confidence: float | None, latency_ms: float) -> None:
-    """E4 extension point; the hook receives prediction metadata only, never request data."""
-    recorder = getattr(app.state, "monitoring_hook", None)
+def _emit_monitoring_event(http_request: Request, endpoint: str, model_version: str,
+                           prediction: Any, confidence: float | None) -> None:
+    """Attach allow-listed prediction metadata; never pass request contents to monitoring."""
+    recorder = getattr(http_request.app.state, "monitoring_hook", None)
     if callable(recorder):
-        recorder({
+        http_request.state.prediction_event = recorder({
             "endpoint": endpoint,
             "model_version": model_version,
             "prediction": prediction,
             "confidence": confidence,
-            "latency_ms": latency_ms,
         })
 
 
@@ -172,22 +173,59 @@ def info() -> dict[str, Any]:
     }
 
 
-@app.post("/predict/eta", tags=["predictions"])
-def predict_eta(request: OrderFeatures) -> dict[str, Any]:
+@app.middleware("http")
+async def prediction_monitoring_middleware(http_request: Request, call_next):
+    endpoint = http_request.url.path
+    if endpoint not in PREDICTION_ENDPOINTS:
+        return await call_next(http_request)
+
     started = time.perf_counter()
+    try:
+        response = await call_next(http_request)
+    except Exception:
+        latency_ms = (time.perf_counter() - started) * 1000.0
+        state = getattr(http_request.app.state, "monitoring_state", None)
+        if state is not None:
+            state.record_http_request(
+                endpoint=endpoint,
+                fallback_model_version=_prediction_model_version(http_request.app, endpoint),
+                event=None,
+                latency_ms=latency_ms,
+                status_code=500,
+            )
+        raise
+
+    latency_ms = (time.perf_counter() - started) * 1000.0
+    state = getattr(http_request.app.state, "monitoring_state", None)
+    if state is not None:
+        state.record_http_request(
+            endpoint=endpoint,
+            fallback_model_version=_prediction_model_version(http_request.app, endpoint),
+            event=getattr(http_request.state, "prediction_event", None),
+            latency_ms=latency_ms,
+            status_code=response.status_code,
+        )
+    return response
+
+
+def _prediction_model_version(application: FastAPI, endpoint: str) -> str | None:
+    state_name = "eta_version" if endpoint == "/predict/eta" else "cancel_version"
+    return getattr(application.state, state_name, None)
+
+
+@app.post("/predict/eta", tags=["predictions"])
+def predict_eta(http_request: Request, request: OrderFeatures) -> dict[str, Any]:
     raw = pd.DataFrame([request.model_dump()], columns=list(RAW_FEATURE_COLUMNS))
     prediction = float(app.state.eta_pipeline.predict(raw)[0])
     if not math.isfinite(prediction):
         raise RuntimeError("Saved ETA pipeline returned a non-finite prediction")
     version = app.state.eta_version
-    _emit_monitoring_event("/predict/eta", version, prediction, None,
-                           (time.perf_counter() - started) * 1000.0)
+    _emit_monitoring_event(http_request, "/predict/eta", version, prediction, None)
     return {"eta_minutes": prediction, "model_version": version}
 
 
 @app.post("/predict/cancel-risk", tags=["predictions"])
-def predict_cancel_risk(request: OrderFeatures) -> dict[str, Any]:
-    started = time.perf_counter()
+def predict_cancel_risk(http_request: Request, request: OrderFeatures) -> dict[str, Any]:
     raw = pd.DataFrame([request.model_dump()], columns=list(RAW_FEATURE_COLUMNS))
     model = app.state.cancel_pipeline.named_steps["model"]
     classes = list(model.classes_)
@@ -200,8 +238,7 @@ def predict_cancel_risk(request: OrderFeatures) -> dict[str, Any]:
     threshold = float(app.state.cancel_threshold)
     flag = int(probability >= threshold)
     version = app.state.cancel_version
-    _emit_monitoring_event("/predict/cancel-risk", version, flag, probability,
-                           (time.perf_counter() - started) * 1000.0)
+    _emit_monitoring_event(http_request, "/predict/cancel-risk", version, flag, probability)
     return {
         "cancel_probability": probability,
         "flag": flag,

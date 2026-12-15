@@ -16,3 +16,8 @@ logs/predictions*.jsonl
 vector_store/
 chroma_db/
 vector_store/partd_policy_index/
+.cache/
+huggingface_cache/
+transformers_cache/
+*.tmp
+*.temp

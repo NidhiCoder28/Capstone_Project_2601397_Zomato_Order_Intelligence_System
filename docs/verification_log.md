@@ -122,7 +122,7 @@ The 5% minority-share floor is configurable because it is a general screening de
 
 Normal run, followed by the same-session exit-code readback:
 ```text
-(.venv) PS C:\Users\vikas\OneDrive\Desktop\Capstone-Project---2601397--Zomato-Order-Intelligence-System>
+(.venv) PS <project-root>>
 >> & $py mlops\pipeline_gates.py
 Loaded saved ETA and cancellation pipelines once each; no fitting or preprocessing refit. Raw feature schema=9; expected transformed features=29; saved cancellation threshold=0.12.
 Historical references: ETA training-mean baseline test RMSE=14.534; selected ETA test RMSE=5.967; cancellation test average precision=0.195787.
@@ -157,13 +157,13 @@ HISTORICAL COMPARISON: ETA baseline test RMSE MATCH; current=14.534280865, repor
 HISTORICAL COMPARISON: ETA selected test RMSE MATCH; current=5.967334423, reported=5.967000000, delta=+0.000334423, tolerance=0.000510000
 HISTORICAL COMPARISON: Cancellation test average precision MATCH; current=0.195787281, reported=0.195787000, delta=+0.000000281, tolerance=0.000001000
 OVERALL RELEASE GATES: PASS
-(.venv) PS C:\Users\vikas\OneDrive\Desktop\Capstone-Project---2601397--Zomato-Order-Intelligence-System> $normalExit = $LASTEXITCODE
+(.venv) PS <project-root>> $normalExit = $LASTEXITCODE
 Normal exit code read back in subsequent same-session terminal: 0.
 ```
 
 Deliberate-failure run and exit-code readback:
 ```text
-(.venv) PS C:\Users\vikas\OneDrive\Desktop\Capstone-Project---2601397--Zomato-Order-Intelligence-System> Write-Host "Normal exit code: $normalExit"
+(.venv) PS <project-root>> Write-Host "Normal exit code: $normalExit"
 >> & $py mlops\pipeline_gates.py --simulate-failure
 >> $simulationExit = $LASTEXITCODE
 >> Write-Host "Simulated-failure exit code: $simulationExit (expected 1)"
@@ -204,3 +204,87 @@ HISTORICAL COMPARISON: Cancellation test average precision MATCH; current=0.1957
 OVERALL RELEASE GATES: FAIL
 Simulated-failure exit code: 1 (expected 1)
 ```
+
+## Part E E4 — Structured Logging and Metrics
+
+**Manual command:** `& $py scripts\partE_monitoring_step4.py`
+**Printed exit code:** 0
+**Validation:** PASS
+
+The TestClient lifespan loaded the two predictive artifacts once. The deterministic seed-42 simulation sent the same 100 complete eligible test rows to each prediction endpoint: ETA=100 and cancellation-risk=100. All 200 responses were HTTP 200; counters showed 200 prediction requests and zero errors; exactly 200 new valid JSONL records were appended. Each record had only the approved timestamp, model_version, endpoint, prediction, confidence and latency_ms fields. The log file remains gitignored.
+
+Cancellation gauge: 8/100 flagged, share 0.080000; independent computation matched. Latency percentiles (NumPy linear interpolation over the latest up to 10,000 measured prediction requests, including errors): P50=12.859250 ms, P95=14.172440 ms, P99=16.644034 ms. ETA confidence was null. Cancellation confidence was predicted positive-class probability, representing estimated risk rather than calibrated certainty.
+
+Separate isolated checks: HTTP 422 validation and HTTP 500 inference each counted once, for 2 requests/2 errors and 2 allow-listed records. The eviction check inserted 105 cancellation events, retained exactly the latest 100, and independently matched flagged share 0.500000. These checks did not contaminate the 200-request simulation.
+
+P99 reports the slow tail and can reveal occasional slow requests hidden by a mean. The observed P99 was 16.644034 ms versus P50 12.859250 ms.
+
+Twenty actual sample records from the run:
+
+```jsonl
+{"timestamp":"2026-12-14T08:21:10.283Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":55.84766412713714,"confidence":null,"latency_ms":18.370000063441694}
+{"timestamp":"2026-12-14T08:21:10.305Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":69.13979985947879,"confidence":null,"latency_ms":11.780700064264238}
+{"timestamp":"2026-12-14T08:21:10.325Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":29.901887254891587,"confidence":null,"latency_ms":12.159100035205483}
+{"timestamp":"2026-12-14T08:21:10.338Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":49.44345310959981,"confidence":null,"latency_ms":11.954799992963672}
+{"timestamp":"2026-12-14T08:21:10.352Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":57.70071608885849,"confidence":null,"latency_ms":13.095399946846694}
+{"timestamp":"2026-12-14T08:21:10.371Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":53.046873170872686,"confidence":null,"latency_ms":12.462100014090538}
+{"timestamp":"2026-12-14T08:21:10.384Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":45.5813311700908,"confidence":null,"latency_ms":12.459599995054538}
+{"timestamp":"2026-12-14T08:21:10.400Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":39.84455433884666,"confidence":null,"latency_ms":12.753200018778443}
+{"timestamp":"2026-12-14T08:21:10.415Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":52.794574860679845,"confidence":null,"latency_ms":12.106499983929098}
+{"timestamp":"2026-12-14T08:21:10.425Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":38.103365869625755,"confidence":null,"latency_ms":12.548100086860359}
+{"timestamp":"2026-12-14T08:21:10.443Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":68.49091747777967,"confidence":null,"latency_ms":12.376399943605065}
+{"timestamp":"2026-12-14T08:21:10.452Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":56.26014782277761,"confidence":null,"latency_ms":12.665599933825433}
+{"timestamp":"2026-12-14T08:21:10.469Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":45.320906285639204,"confidence":null,"latency_ms":12.545799952931702}
+{"timestamp":"2026-12-14T08:21:10.489Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":66.98181395759264,"confidence":null,"latency_ms":12.307199998758733}
+{"timestamp":"2026-12-14T08:21:10.502Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":59.63074876135589,"confidence":null,"latency_ms":12.764999992214143}
+{"timestamp":"2026-12-14T08:21:10.517Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":44.8323806863582,"confidence":null,"latency_ms":13.317800010554492}
+{"timestamp":"2026-12-14T08:21:10.533Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":36.759965978451,"confidence":null,"latency_ms":12.813500012271106}
+{"timestamp":"2026-12-14T08:21:10.549Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":73.79834583509282,"confidence":null,"latency_ms":12.843100018778443}
+{"timestamp":"2026-12-14T08:21:10.565Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":50.9851380133096,"confidence":null,"latency_ms":13.181200018152595}
+{"timestamp":"2026-12-14T08:21:10.582Z","model_version":"sha256:cfa345c527fc1d6ab7acc6313098e9bdc07c3544a1fc39abc2f64cd478972627","endpoint":"/predict/eta","prediction":44.242816321587426,"confidence":null,"latency_ms":14.241599943488836}
+```
+
+## Part E E5 — Drift Detection
+
+**Manual command:** `& $py scripts\partE_drift_detection_step5.py`
+**Exit code:** 0
+**Overall validation:** PASS
+
+Provenance: train/test=9,568/2,392; IDs unique, no overlap; missing weather=195/44, total=239; test heavy_rain=181. Part A code uses deterministic custom stratification on cancelled, test fraction .20, NumPy RandomState seed 42, and writes these pre-imputation files before the imputed copies. Exact reference discrepancies (193/46 missing weather; heavy_rain 184) were warnings; no data were altered. Exact historical cause is unconfirmed and prior hashes were unavailable. Current SHA-256 values: train d978abb41d0d52fada4fa8eadde7bc6c518dc391cf766c077ce9de2e666fa504; test b3f2da37dc8922a4b93f6df3cf394449e87d044396dd9d93127a654fac8ef772; both unchanged during execution.
+
+| Comparison | PSI/classification summary |
+|---|---|
+| Original test | All seven inputs PSI <0.1; No drift |
+| Shifted test | distance_km PSI=4.9109686754 and weather PSI=0.2317890591; Significant drift; other five inputs unchanged and <0.1 |
+
+Shift: distance +4; 417 eligible weather rows relabelled (286 clear, 120 rain, 11 missing); heavy_rain 181→598/2,392=25%; rows/order and all other fields preserved. Both complete tables and both four-category weather count/share tables are recorded in the Part E report.
+
+Distance KS p-value displayed as 0.0000000000 at ten decimals; this display precision or numerical underflow does not establish an exactly zero mathematical probability. Numeric bins were derived from reference data, duplicate edges removed, infinite outer edges used, and the same edges reused. Zero shares were replaced by 1e-4 without renormalization. Missing weather remained its own category; promo_used used one bin/PSI=0 while KS was calculated. prep_time_min and rider_load were explicitly marked not a model feature.
+
+Approved two-sentence retraining rule is recorded in the Part E report. E5 acceptance PASS; E6 was not started.
+
+## Part E E6 — Responsible AI (manual verification)
+
+Command reported from the project root: `& $py scripts\partE_responsible_ai_step6.py`. Supplied terminal output ended with **Computational E6 validation: PASS**. The supplied text did not include a captured process exit code; none is recorded. No rerun was performed for documentation.
+
+The run reused the verified ETA card metrics and performed one prediction-probability pass with the saved cancellation pipeline. It confirmed model, threshold and train/test hashes unchanged. Overall cancellation test metrics matched Part B (AP=0.19578728111694055; TN=1,981, FP=254, FN=102, TP=55). It produced all five-city fairness rates, classified all 38 schema paths across six CSVs and two JSON files without printing record values, and partitioned all 2,392 orders into three oversight bands.
+
+Nine computational checks: **PASS** — (1) saved threshold=0.12; (2) confusion matches Part B; (3) AP matches Part B; (4) five-city rows reconcile; (5) 38-path privacy coverage; (6) E4 log allow-list excludes customer/order IDs; (7) bands partition test; (8) expected band volumes sum to 1,000; (9) saved models/threshold/data unchanged. Full fairness, privacy and oversight tables and approved policy wording are in reports/partE_serving_and_responsible_ai.md and the two model cards.
+
+Approved fairness interpretation: the city disparities warrant investigation but do not establish discrimination, especially with 21–45 positives per city. Approved mitigation is larger-sample city error monitoring and consistent non-punitive human-reviewed outreach. Approved privacy rule excludes all record identifiers, including pseudonymised IDs, from prediction logs. Approved oversight bands are p<0.12 no action, 0.12≤p<0.20 confirmation message, p≥0.20 human support call; they do not alter the deployed threshold or trigger automatic actions. Operational intervention cost/effectiveness/ROI remain unknown.
+
+No data, model, threshold, API behavior, or E4 logging implementation changed. E6 documentation is complete; no production-readiness claim is made.
+## Part E E7 — Version control and submission readiness audit (2026-12-14 IST)
+
+Read-only Git evidence: current branch main; configured origin remote; local main and origin/main both point to 0a8d42e1166c5821c4712a348014c6006f26e164 (no local/remote divergence). Eight commits exist on main, dated Dec 3, 4, 7, 8, 9, 11, 13, and 14, 2026 in +05:30. Four commit subjects fail the five-meaningful-word check: “First Version,” “2nd commit,” “commit-3,” “Commit-4.” Four commits qualify by message length and span Dec 9, 11, 13, and 14. Required total: at least 12 meaningful commits over at least 8 distinct qualifying dates. Current shortfall: eight qualifying commits and four qualifying dates. Earliest conditional completion date is Dec 18 if genuine work and qualifying commits occur each day Dec 15–18; no history rewrite, backdating or empty commit is permitted.
+
+Required directories/files were present. Saved data, pipelines, thresholds, prompts, reports and model cards are tracked or eligible for tracking. vector_store/partd_policy_index, logs/predictions.jsonl, virtual environments, Python caches, Hugging Face caches and temporary files are ignored. No tracked prohibited image/PDF/notebook/slide/audio/video files or tracked secret-file paths were found. The Chroma index is regenerated by scripts/partD_build_index.py. No external grading deliverable is required.
+
+Working tree has pending modifications to README, PROJECT_STATE, E1/E4/E5/E6 implementation/documentation files and E6 decision/model-card/report artifacts; E4/E5/E6 runner scripts are untracked and not ignored. They remain for the user's manual review/commit. No branch change, commit, push, or merge was performed. E7 status remains INCOMPLETE because the history gate is unsatisfied; README and repository audit documentation are complete.
+Final Git status details: modified .dockerignore, .gitignore, PROJECT_STATE.md, README.md, app/main.py, docs/decisions.md, docs/model_card_cancel_risk.md, docs/model_card_eta.md, docs/verification_log.md, mlops/drift.py, mlops/monitoring.py, reports/partE_serving_and_responsible_ai.md. Untracked but eligible: scripts/partE_drift_detection_step5.py, scripts/partE_monitoring_step4.py, scripts/partE_responsible_ai_step6.py.
+
+### E7 follow-up audit — 2026-12-15 IST
+
+E4–E6 acceptance remains PASS from the recorded manual evidence; no computations were repeated. All 51 README artifact references exist. The follow-up found nine previously tracked Python bytecode files despite the ignore rule. Their working-tree copies were removed; the deletions are **unstaged** and must be included in the manual cleanup commit. No prediction logs, secrets or temporary files were found at the checked tracked paths. Empty `.gitkeep` placeholders are not generated logs or Chroma data.
+
+E7 documentation and hygiene review are complete subject to committing those deletions and the pending deliverables. Git-history compliance remains incomplete: 8 total commits, 4 qualifying messages on 4 qualifying dates; 8 more qualifying commits and 4 more qualifying dates are required. No staging, commit or push was performed by this audit.

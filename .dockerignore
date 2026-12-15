@@ -20,3 +20,5 @@ chroma_db/
 secrets/
 *.pem
 *.key
+*.tmp
+*.temp
