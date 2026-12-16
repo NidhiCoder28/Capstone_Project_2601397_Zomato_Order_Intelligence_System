@@ -97,3 +97,6 @@
 E4–E6 acceptance remains PASS from the recorded manual evidence; no computations were repeated. All 51 README artifact references exist. The follow-up found nine previously tracked Python bytecode files despite the ignore rule. Their working-tree copies were removed; the deletions are **unstaged** and must be included in the manual cleanup commit. No prediction logs, secrets or temporary files were found at the checked tracked paths. Empty `.gitkeep` placeholders are not generated logs or Chroma data.
 
 E7 documentation and hygiene review are complete subject to committing those deletions and the pending deliverables. Git-history compliance remains incomplete: 8 total commits, 4 qualifying messages on 4 qualifying dates; 8 more qualifying commits and 4 more qualifying dates are required. No staging, commit or push was performed by this audit.
+
+## Execution guide
+- Added docs/EXECUTION_GUIDE.md and linked it from README.md. Manual commands use the existing virtual environment, saved artifacts and offline model cache. No project computation was repeated.

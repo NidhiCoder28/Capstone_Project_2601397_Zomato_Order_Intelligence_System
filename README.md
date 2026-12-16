@@ -1,5 +1,7 @@
 # Zomato Order Intelligence Platform
 
+**[Final Project Execution Guide](docs/EXECUTION_GUIDE.md)** — start the API and demonstrate saved results.
+
 A reproducible capstone for order-time delivery estimates, cancellation-risk analysis, customer segmentation, anomaly detection, restaurant recommendations, and a policy-grounded support assistant. Part E adds a FastAPI serving layer, release checks, structured monitoring, drift review, and responsible-AI documentation.
 
 The repository contains project-generated data. Models and metrics are useful for this capstone but do not establish production readiness. See the reports and limitations below before using predictions operationally.
