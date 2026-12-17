@@ -325,4 +325,12 @@ Existing Part D limitations remain: the selected V1 security classifier blocked 
 
 E4–E6 acceptance remains PASS from the recorded manual evidence; no computations were repeated. All 51 README artifact references exist. The follow-up found nine previously tracked Python bytecode files despite the ignore rule. Their working-tree copies were removed; the deletions are **unstaged** and must be included in the manual cleanup commit. No prediction logs, secrets or temporary files were found at the checked tracked paths. Empty `.gitkeep` placeholders are not generated logs or Chroma data.
 
-E7 documentation and hygiene review are complete subject to committing those deletions and the pending deliverables. Git-history compliance remains incomplete: 8 total commits, 4 qualifying messages on 4 qualifying dates; 8 more qualifying commits and 4 more qualifying dates are required. No staging, commit or push was performed by this audit.
+At the December 15 follow-up, E7 documentation and hygiene review were complete subject to committing the deletions and deliverables. At that point, 8 total commits included 4 qualifying messages on 4 dates. No staging, commit or push was performed by this audit.
+
+### E7 submission audit — 2026-12-16 IST
+
+Before these documentation edits, local and live GitHub main matched at `ab60398` and the working tree was clean. Main contained 10 commits on 10 calendar dates. Six messages met the five-word meaningful-message criterion across six dates. The brief requires 12 meaningful commits across at least eight dates, leaving six qualifying commits and two dates outstanding. E7 remains incomplete. No history was changed during this audit.
+
+The brief lists `src/features.py` in its required layout. This project implements the feature module as the `src/features/` package. Its initializer exports `build_features` and `RAW_FEATURE_COLUMNS` from `build_features.py`. A read-only import and saved-pipeline load confirmed that both pipelines' first `FunctionTransformer` references the exported function. The functional interface passes. The literal file path differs and may require clarification if the grader enforces the layout exactly. The package and saved models remain unchanged.
+
+The E4–E6 runners, reports, model cards and verification evidence are tracked on main. The nine previously tracked bytecode files were removed in the committed cleanup. This audit changes Markdown only.

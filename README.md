@@ -195,7 +195,7 @@ The 120-case conditional-likelihood security candidate failed its predefined gat
 & $py scripts\partE_responsible_ai_step6.py
 ~~~
 
-E1 previously passed API parity and validation checks. E3 normal run is expected to exit 0; the deliberate constant-feature negative control is expected to fail the data gate and exit 1. E4 previously passed 200/200 requests with latency P50/P95/P99 12.859250/14.172440/16.644034 ms. E5 and E6 completed with the findings in the Part E report. E4–E6 scripts are currently untracked in Git and must be included in the user's manual submission commit; they are not ignored.
+E1 previously passed API parity and validation checks. E3 normal run is expected to exit 0; the deliberate constant-feature negative control is expected to fail the data gate and exit 1. E4 previously passed 200/200 requests with latency P50/P95/P99 12.859250/14.172440/16.644034 ms. E5 and E6 completed with the findings in the Part E report. The E4–E6 runners are tracked on main.
 
 E2 has no project verification script. Availability probe: docker version. Docker Desktop was installed, but its Linux engine could not start because WSL was absent. The Dockerfile passed static review; no image build or container run is claimed. The permitted local Uvicorn alternative was verified with python -m uvicorn app.main:app --host 127.0.0.1 --port 8000; GET /health returned HTTP 200. Do not report a Docker build or container run as successful.
 
@@ -240,13 +240,13 @@ The [ETA card](docs/model_card_eta.md), [cancellation card](docs/model_card_canc
 
 Data and saved model/config artifacts are tracked; vector_store/ and logs/predictions.jsonl are intentionally excluded and regenerated locally. No credential or secret-file paths are tracked. The verification log contains actual run evidence; machine-specific terminal prompt paths were redacted to a repository-root placeholder. No external grading deliverable links are required.
 
-### E7 Git audit (as of 2026-12-14, India Standard Time)
+### E7 submission audit — 2026-12-16 IST
 
-The current branch is main. Local main and origin/main were at the same commit (0a8d42e); no ahead/behind commits were reported. Main contains 8 commits on 8 distinct local calendar dates: Dec 3, 4, 7, 8, 9, 11, 13 and 14, 2026. Four commit subjects have fewer than five meaningful words: “First Version,” “2nd commit,” “commit-3,” and “Commit-4.” Four commits meet the message-length criterion, on Dec 9, 11, 13 and 14. Thus 8 total commits are present (4 short of 12), but only 4 qualify as meaningful under the stated message rule (8 more qualifying commits needed), and only 4 qualifying dates count (4 more needed).
+Before these documentation edits, local and live GitHub main matched at `ab60398` and the working tree was clean. Main contained 10 commits on 10 calendar dates. Six messages met the five-word meaningful-message criterion across six dates. The brief requires 12 meaningful commits across at least eight dates, leaving six qualifying commits and two dates outstanding. E7 remains incomplete. No history was changed during this audit.
 
-Conditional earliest date to meet both criteria is Dec 18, 2026, only if genuine project work results in qualifying commits on each of Dec 15–18 and the required additional meaningful commits. Do not backdate, rewrite history, create empty commits, or split work artificially. Deadline is Dec 20, 2026.
+The brief lists `src/features.py` in its required layout. This project implements the feature module as the `src/features/` package. Its initializer exports `build_features` and `RAW_FEATURE_COLUMNS` from `build_features.py`. A read-only import and saved-pipeline load confirmed that both pipelines' first `FunctionTransformer` references the exported function. The functional interface passes. The literal file path differs and may require clarification if the grader enforces the layout exactly. The package and saved models remain unchanged.
 
-E7 is not complete until the Git history requirements are satisfied. Current working-tree changes are uncommitted. Modified files: .dockerignore, .gitignore, PROJECT_STATE.md, README.md, app/main.py, docs/decisions.md, docs/model_card_cancel_risk.md, docs/model_card_eta.md, docs/verification_log.md, mlops/drift.py, mlops/monitoring.py, reports/partE_serving_and_responsible_ai.md. Untracked but eligible: scripts/partE_drift_detection_step5.py, scripts/partE_monitoring_step4.py, scripts/partE_responsible_ai_step6.py. Review and manually commit/merge on main when appropriate. No commit, push, merge, or branch change was performed by this audit.
+The E4–E6 runners, reports, model cards and verification evidence are tracked on main. The nine previously tracked bytecode files were removed in the committed cleanup. This audit changes Markdown only.
 
 ### Known reproduction gaps
 
@@ -255,9 +255,3 @@ E7 is not complete until the Git history requirements are satisfied. Current wor
 - The Chroma collection is not tracked. Rebuild it before D3/D4/API support use.
 - Fresh machines must prepare local model caches; no model files are bundled in the repository.
 - Git commit/date qualification remains incomplete as described above.
-
-### E7 follow-up audit — 2026-12-15 IST
-
-E4–E6 acceptance remains PASS from the recorded manual evidence; no computations were repeated. All 51 README artifact references exist. The follow-up found nine previously tracked Python bytecode files despite the ignore rule. Their working-tree copies were removed; the deletions are **unstaged** and must be included in the manual cleanup commit. No prediction logs, secrets or temporary files were found at the checked tracked paths. Empty `.gitkeep` placeholders are not generated logs or Chroma data.
-
-E7 documentation and hygiene review are complete subject to committing those deletions and the pending deliverables. Git-history compliance remains incomplete: 8 total commits, 4 qualifying messages on 4 qualifying dates; 8 more qualifying commits and 4 more qualifying dates are required. No staging, commit or push was performed by this audit.
